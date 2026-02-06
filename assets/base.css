@@ -2,6 +2,39 @@
   box-sizing: border-box;
 }
 
+/* Custom Vgrow Design Variables */
+:root {
+  /* Brand Colors */
+  --vgrow-green-dark: #006837;
+  --vgrow-green-light: #84BD00;
+  --vgrow-text-main: #231F20;
+  --vgrow-sale-red: #D03027;
+
+  /* Typography */
+  --font-heading-family: 'Poppins', sans-serif;
+  --font-body-family: 'Roboto', sans-serif;
+
+  /* Button Styling */
+  --vgrow-button-radius: 4px; /* Vgrow uses slightly rounded edges */
+}
+
+/* Applying to specific elements */
+h1, h2, h3, .h1, .h2, .h3 {
+  font-family: var(--font-heading-family) !important;
+  color: var(--vgrow-green-dark);
+}
+
+.button--primary, .btn--primary {
+  background-color: var(--vgrow-green-dark) !important;
+  border-radius: var(--vgrow-button-radius);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.price--on-sale {
+  color: var(--vgrow-sale-red);
+}
+
 body {
   color: var(--color-foreground);
   background: var(--color-background);
