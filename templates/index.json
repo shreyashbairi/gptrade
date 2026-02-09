@@ -260,6 +260,7 @@
         "nl_paragraph",
         "nl_email"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2",
         "full_width": true,
