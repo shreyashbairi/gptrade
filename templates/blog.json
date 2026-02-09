@@ -23,6 +23,7 @@
       "block_order": [
         "heading_C7a9RJ"
       ],
+      "disabled": true,
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -37,8 +38,8 @@
       "settings": {
         "image": "shopify://shop_images/ChatGPT_Image_Feb_9_2026_10_58_59_PM.png",
         "image_overlay_opacity": 0,
-        "image_height": "large",
-        "image_behavior": "ambient",
+        "image_height": "adapt",
+        "image_behavior": "none",
         "desktop_content_position": "middle-center",
         "desktop_content_alignment": "center",
         "show_text_box": false,
