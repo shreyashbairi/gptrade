@@ -35,6 +35,7 @@
     "image_banner_blog": {
       "type": "image-banner",
       "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Feb_9_2026_10_58_59_PM.png",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
         "image_behavior": "none",
