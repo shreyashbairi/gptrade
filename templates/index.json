@@ -63,7 +63,7 @@
         "collection": "gcc-favorites",
         "products_to_show": 8,
         "title": "GCC Favorites",
-        "heading_size": "h2",
+        "heading_size": "h0",
         "show_view_all": true,
         "view_all_style": "solid",
         "color_scheme": "scheme-forest-terracotta",
