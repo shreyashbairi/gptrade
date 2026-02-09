@@ -38,11 +38,11 @@
         "image": "shopify://shop_images/ChatGPT_Image_Feb_9_2026_10_58_59_PM.png",
         "image_overlay_opacity": 0,
         "image_height": "large",
-        "image_behavior": "none",
+        "image_behavior": "ambient",
         "desktop_content_position": "middle-center",
         "desktop_content_alignment": "center",
         "show_text_box": false,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-forest-terracotta",
         "stack_images_on_mobile": true,
         "mobile_content_alignment": "center",
         "show_text_below": true
@@ -62,7 +62,7 @@
         "text_7ANiLp"
       ],
       "settings": {
-        "desktop_content_position": "left",
+        "desktop_content_position": "center",
         "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
