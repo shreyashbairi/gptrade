@@ -62,7 +62,7 @@
   width: var(--size);
   height: var(--size);
   stroke: currentColor;
-  color: #333;
+  color: rgb(var(--color-foreground));
 }
 
 .voyage-slider-section .slider--btn:hover {
@@ -269,7 +269,7 @@
 
 .voyage-slider-section .slide-info--text {
   font-family: var(--font-clash-display);
-  color: #333;
+  color: rgb(var(--color-foreground));
   overflow: visible;
 }
 
@@ -304,7 +304,7 @@
 }
 
 .voyage-slider-section .slide-info--text[data-price] .price {
-  color: #333;
+  color: rgb(var(--color-foreground));
   font-family: var(--font-clash-display);
 }
 

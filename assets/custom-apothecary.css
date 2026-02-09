@@ -1,0 +1,253 @@
+/* ==========================================================
+   Scientific-Apothecary Theme Overrides
+   Custom CSS for premium botanical e-commerce aesthetic
+   ========================================================== */
+
+/* ---------- Global Refinements ---------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h0, .h1, .h2, .h3, .h4, .h5 {
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Warm off-white page background */
+.color-scheme-1,
+body {
+  background-color: #FAFAF7;
+}
+
+/* ---------- Announcement Bar ---------- */
+.announcement-bar {
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* ---------- Header Refinements ---------- */
+.header {
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+.header__heading-link {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Hero Banner ---------- */
+.banner {
+  position: relative;
+}
+
+.banner__content {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.banner h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Button Enhancements ---------- */
+.button {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  transition: all 200ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.button--secondary:hover {
+  transform: translateY(-1px);
+}
+
+.shopify-payment-button__button {
+  border-radius: 6px !important;
+}
+
+/* ---------- Product Cards ---------- */
+.card-wrapper {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.08);
+}
+
+.card__heading a {
+  font-weight: 600;
+}
+
+.card__information {
+  padding: 1.2rem 0.8rem;
+}
+
+.price {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Trust Bar / Multicolumn Section ---------- */
+.multicolumn-card__info .h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.multicolumn-card__info p {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* ---------- Rich Text / USP Section ---------- */
+.rich-text__wrapper {
+  max-width: 80rem;
+}
+
+.rich-text__wrapper .h1 {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.rich-text__wrapper .h1 em {
+  font-style: italic;
+  color: #D4A853;
+}
+
+.rich-text__text p {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  max-width: 65ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Multi-Row / How It Works ---------- */
+.multirow__inner .caption {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #D4A853;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Newsletter Section ---------- */
+.newsletter__wrapper .h2 {
+  margin-bottom: 1rem;
+}
+
+.newsletter-form__field-wrapper {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+/* ---------- Product Page Collapsible Tabs ---------- */
+.product__accordion .accordion__title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.footer__content-top {
+  padding-bottom: 3rem;
+}
+
+/* ---------- Predictive Search ---------- */
+.predictive-search__result-group .predictive-search__item {
+  border-radius: 6px;
+  transition: background-color 150ms ease;
+}
+
+/* ---------- Cart Drawer ---------- */
+.cart-drawer {
+  border-radius: 0;
+}
+
+.cart-drawer__overlay {
+  background: rgba(26, 26, 46, 0.4);
+}
+
+/* ---------- Image Treatments ---------- */
+.media img {
+  border-radius: 8px;
+}
+
+/* ---------- Badge Refinements ---------- */
+.badge {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Utility: Section Dividers ---------- */
+.section + .section {
+  border-top: 1px solid rgba(var(--color-foreground), 0.04);
+}
+
+/* ---------- Responsive Fine-Tuning ---------- */
+@media screen and (max-width: 749px) {
+  .rich-text__wrapper .h1 {
+    font-size: 2.2rem;
+  }
+
+  .rich-text__text p {
+    font-size: 1.4rem;
+  }
+
+  .multicolumn-card__info .h3 {
+    font-size: 1.2rem;
+  }
+
+  .multicolumn-card__info p {
+    font-size: 1.2rem;
+  }
+
+  .card__information {
+    padding: 0.8rem 0.4rem;
+  }
+}
+
+/* ---------- Focus & Accessibility ---------- */
+*:focus-visible {
+  outline: 2px solid #3A6B35;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Smooth Scroll ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-wrapper:hover {
+    transform: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}

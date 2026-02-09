@@ -15,26 +15,26 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Stronger Blooms. Faster Growth",
+            "heading": "The Science of Stronger Growth",
             "heading_size": "h0"
           }
         },
         "text_mU4hqn": {
           "type": "text",
           "settings": {
-            "text": "Fertilizers, organic soil amendments & plant care - trusted by nurseries in the UAE.",
+            "text": "Professional-grade plant nutrition adapted for the home. Trusted by 500+ nurseries across the UAE.",
             "text_style": "body"
           }
         },
         "button": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Shop our catalog",
-            "button_link_1": "shopify://collections/all-products",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "button_label_1": "Shop Best Sellers",
+            "button_link_1": "shopify://collections/gcc-favorites",
+            "button_style_secondary_1": false,
+            "button_label_2": "Learn the Science",
+            "button_link_2": "shopify://blogs/news",
+            "button_style_secondary_2": true
           }
         }
       },
@@ -45,16 +45,79 @@
       ],
       "settings": {
         "image": "shopify://shop_images/Gemini_Generated_Image_rbczy6rbczy6rbcz.png",
-        "image_overlay_opacity": 0,
+        "image_overlay_opacity": 40,
         "image_height": "large",
         "image_behavior": "zoom-in",
-        "desktop_content_position": "bottom-center",
+        "desktop_content_position": "middle-center",
         "desktop_content_alignment": "center",
         "show_text_box": false,
         "color_scheme": "scheme-3",
         "stack_images_on_mobile": false,
         "mobile_content_alignment": "center",
         "show_text_below": false
+      }
+    },
+    "trust_bar": {
+      "type": "multicolumn",
+      "blocks": {
+        "trust_1": {
+          "type": "column",
+          "settings": {
+            "title": "Professional Grade",
+            "text": "<p>Formulas trusted by 500+ commercial nurseries across the GCC region</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "trust_2": {
+          "type": "column",
+          "settings": {
+            "title": "Visible Results",
+            "text": "<p>Scientifically formulated N-P-K ratios for measurable growth in 2-4 weeks</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "trust_3": {
+          "type": "column",
+          "settings": {
+            "title": "Desert Adapted",
+            "text": "<p>Engineered for high-heat, high-TDS water conditions unique to the UAE climate</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "trust_4": {
+          "type": "column",
+          "settings": {
+            "title": "Free Shipping",
+            "text": "<p>Complimentary delivery on orders over AED 150 across the UAE</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "voyage_slider": {
@@ -70,10 +133,143 @@
         "padding_top": 44,
         "padding_bottom": 36
       }
+    },
+    "how_it_works": {
+      "type": "multirow",
+      "blocks": {
+        "step_1": {
+          "type": "row",
+          "settings": {
+            "image": "",
+            "caption": "Step 01",
+            "heading": "Choose Your Formula",
+            "text": "<p>Select from our range of precision-blended fertilizers — each one engineered for specific plant families. Whether you grow Bougainvilleas, fiddle leaf figs, or flowering houseplants, we have the exact N-P-K ratio your plants need.</p>",
+            "button_label": "View All Products",
+            "button_link": "shopify://collections/all-products"
+          }
+        },
+        "step_2": {
+          "type": "row",
+          "settings": {
+            "image": "",
+            "caption": "Step 02",
+            "heading": "Apply with Precision",
+            "text": "<p>Follow our lab-tested dosage instructions. Our concentrated formulas mean you use less product for better results — just mix, water, and let the science work. No guesswork, no waste.</p>",
+            "button_label": "Read the Guide",
+            "button_link": "shopify://blogs/news"
+          }
+        },
+        "step_3": {
+          "type": "row",
+          "settings": {
+            "image": "",
+            "caption": "Step 03",
+            "heading": "Watch the Transformation",
+            "text": "<p>See visible growth within 2-4 weeks. Stronger stems, lusher foliage, and more vibrant blooms. Our customers report results that retail fertilizers simply can't match.</p>",
+            "button_label": "Shop Best Sellers",
+            "button_link": "shopify://collections/gcc-favorites"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_layout": "alternate-left",
+        "section_color_scheme": "scheme-1",
+        "row_color_scheme": "scheme-forest-terracotta",
+        "mobile_content_alignment": "left",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "rich_text_usp": {
+      "type": "rich-text",
+      "blocks": {
+        "usp_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Why <em>Professionals</em> Trust Us",
+            "heading_size": "h1"
+          }
+        },
+        "usp_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We bridge the gap between industrial-strength agriculture and home plant care. Our products like Desert Energy are professional-grade formulas adapted for the home — delivering visible results where off-the-shelf solutions fail. Every formula is precision-balanced for the unique challenges of the GCC climate.</p>"
+          }
+        },
+        "usp_button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore Our Range",
+            "button_link": "shopify://collections/all-products",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "usp_heading",
+        "usp_text",
+        "usp_button"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "newsletter_section": {
+      "type": "newsletter",
+      "blocks": {
+        "nl_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Join the Growing Community"
+          }
+        },
+        "nl_paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Get expert plant care tips, seasonal feeding guides, and early access to new formulas — straight to your inbox.</p>"
+          }
+        },
+        "nl_email": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "nl_heading",
+        "nl_paragraph",
+        "nl_email"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
     "image_banner",
-    "voyage_slider"
+    "trust_bar",
+    "voyage_slider",
+    "how_it_works",
+    "rich_text_usp",
+    "newsletter_section"
   ]
 }
