@@ -140,6 +140,7 @@
         "step_1": {
           "type": "row",
           "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_cbt0fecbt0fecbt0.png",
             "caption": "Step 01",
             "heading": "Choose Your Formula",
             "text": "<p>Select from our range of precision-blended fertilizers — each one engineered for specific plant families. Whether you grow Bougainvilleas, fiddle leaf figs, or flowering houseplants, we have the exact N-P-K ratio your plants need.</p>",
