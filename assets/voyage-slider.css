@@ -41,6 +41,7 @@
 /* ---------- Slider Layout ---------- */
 .voyage-slider-section .slider {
   width: calc(3 * var(--slide-width) + 140px);
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -51,6 +52,7 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  flex-shrink: 0;
   opacity: 0.7;
   transition: opacity 250ms cubic-bezier(0.215, 0.61, 0.355, 1);
   z-index: 999;
@@ -353,16 +355,21 @@
 
 @media screen and (max-width: 749px) {
   .voyage-slider-section {
-    --slide-width: min(60vw, 280px);
+    --slide-width: min(50vw, 240px);
+  }
+
+  .voyage-slider-section .slides__wrapper {
+    touch-action: pan-y;
   }
 
   .voyage-slider-section .slider {
-    width: calc(3 * var(--slide-width) + 70px);
-    gap: 10px;
+    width: 100%;
+    gap: 8px;
+    padding: 0 4px;
   }
 
   .voyage-slider-section .slider--btn {
-    --size: 32px;
+    --size: 28px;
   }
 
   .voyage-slider-section .slide[data-current] {

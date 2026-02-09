@@ -281,6 +281,42 @@
       if (e.key === 'ArrowRight') { changeSlide(1); e.preventDefault(); }
     });
 
+    /* Touch swipe & mouse drag */
+    var wrapper = container.querySelector('.slides__wrapper');
+    var startX = 0;
+    var isDragging = false;
+    var swipeThreshold = 50;
+
+    wrapper.addEventListener('touchstart', function(e) {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    }, { passive: true });
+
+    wrapper.addEventListener('touchend', function(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      var endX = e.changedTouches[0].clientX;
+      var diff = startX - endX;
+      if (Math.abs(diff) > swipeThreshold) {
+        changeSlide(diff > 0 ? 1 : -1);
+      }
+    });
+
+    wrapper.addEventListener('mousedown', function(e) {
+      startX = e.clientX;
+      isDragging = true;
+      e.preventDefault();
+    });
+
+    document.addEventListener('mouseup', function(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      var diff = startX - e.clientX;
+      if (Math.abs(diff) > swipeThreshold) {
+        changeSlide(diff > 0 ? 1 : -1);
+      }
+    });
+
     /* Set initial state immediately */
     setState();
   }
