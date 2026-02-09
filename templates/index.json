@@ -123,9 +123,9 @@
     "voyage_slider": {
       "type": "voyage-slider",
       "settings": {
-        "collection": "gcc-favorites",
+        "collection": "featured-collection",
         "products_to_show": 8,
-        "title": "GCC Favorites",
+        "title": "Featured Products",
         "heading_size": "h1",
         "show_view_all": true,
         "view_all_style": "outline",
