@@ -151,6 +151,7 @@
         "step_2": {
           "type": "row",
           "settings": {
+            "image": "shopify://shop_images/1770672946.png",
             "caption": "Step 02",
             "heading": "Apply with Precision",
             "text": "<p>Follow our lab-tested dosage instructions. Our concentrated formulas mean you use less product for better results — just mix, water, and let the science work. No guesswork, no waste.</p>",
@@ -161,6 +162,7 @@
         "step_3": {
           "type": "row",
           "settings": {
+            "image": "shopify://shop_images/1770673069.png",
             "caption": "Step 03",
             "heading": "Watch the Transformation",
             "text": "<p>See visible growth within 2-4 weeks. Stronger stems, lusher foliage, and more vibrant blooms. Our customers report results that retail fertilizers simply can't match.</p>",
