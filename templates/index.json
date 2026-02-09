@@ -15,15 +15,22 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Browse our latest products",
+            "heading": "Stronger Blooms. Faster Growth",
             "heading_size": "h0"
+          }
+        },
+        "text_mU4hqn": {
+          "type": "text",
+          "settings": {
+            "text": "Fertilizers, organic soil amendments & plant care - trusted by nurseries in the UAE.",
+            "text_style": "body"
           }
         },
         "button": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
+            "button_label_1": "Shop our catalog",
+            "button_link_1": "shopify://collections/all-products",
             "button_style_secondary_1": true,
             "button_label_2": "",
             "button_link_2": "",
@@ -33,6 +40,7 @@
       },
       "block_order": [
         "heading",
+        "text_mU4hqn",
         "button"
       ],
       "settings": {
