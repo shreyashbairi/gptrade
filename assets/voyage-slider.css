@@ -1,0 +1,391 @@
+/* ==========================================================
+   Voyage Slider — 3D Product Carousel
+   ========================================================== */
+
+/* ---------- Custom Properties ---------- */
+.voyage-slider-section {
+  --slide-width: min(37.5vw, 450px);
+  --slide-aspect: 1 / 1;
+  --slide-transition-duration: 800ms;
+  --slide-transition-easing: ease;
+  --font-archivo: "Archivo", sans-serif;
+  --font-clash-display: "Clash Display", sans-serif;
+
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+.voyage-slider-section *,
+.voyage-slider-section *::before,
+.voyage-slider-section *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.voyage-slider-section button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.voyage-slider-section button:focus {
+  outline: none;
+}
+
+/* ---------- Slider Layout ---------- */
+.voyage-slider-section .slider {
+  width: calc(3 * var(--slide-width) + 140px);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.voyage-slider-section .slider--btn {
+  --size: 40px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.7;
+  transition: opacity 250ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  z-index: 999;
+}
+
+.voyage-slider-section .slider--btn svg {
+  width: var(--size);
+  height: var(--size);
+  stroke: currentColor;
+  color: #333;
+}
+
+.voyage-slider-section .slider--btn:hover {
+  opacity: 1;
+}
+
+/* ---------- Slides Wrapper (grid stacking) ---------- */
+.voyage-slider-section .slides__wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.voyage-slider-section .slides {
+  width: 100%;
+  height: calc(var(--slide-width) * 1.3);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.voyage-slider-section .slides--infos {
+  width: 100%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.voyage-slider-section .slides > *,
+.voyage-slider-section .slides--infos > * {
+  grid-area: 1 / -1;
+}
+
+/* ---------- Slide ---------- */
+.voyage-slider-section .slide {
+  --slide-tx: 0px;
+  --slide-ty: 0vh;
+  --padding: 0px;
+  --offset: 0;
+
+  width: var(--slide-width);
+  height: auto;
+  aspect-ratio: var(--slide-aspect);
+  user-select: none;
+  perspective: 900px;
+  transform: perspective(1000px)
+    translate3d(var(--slide-tx), var(--slide-ty), var(--slide-tz, 0))
+    rotateY(var(--slide-rotY, 0deg))
+    scale(var(--slide-scale, 0.8));
+  transition: transform var(--slide-transition-duration) var(--slide-transition-easing),
+    opacity var(--slide-transition-duration) var(--slide-transition-easing);
+}
+
+/* Current slide */
+.voyage-slider-section .slide[data-current] {
+  --slide-scale: 1.2;
+  --slide-tz: 0px;
+  --slide-tx: 0px;
+  --slide-rotY: 0;
+  pointer-events: auto;
+  opacity: 1;
+  z-index: 20;
+}
+
+/* Next slide */
+.voyage-slider-section .slide[data-next] {
+  --slide-scale: 1;
+  --slide-tz: 0;
+  --slide-tx: calc(1 * var(--slide-width) * 1.07);
+  --slide-rotY: -45deg;
+  pointer-events: none;
+  opacity: 1;
+  z-index: 10;
+}
+
+/* Previous slide */
+.voyage-slider-section .slide[data-previous] {
+  --slide-scale: 1;
+  --slide-tz: 0;
+  --slide-tx: calc(-1 * var(--slide-width) * 1.07);
+  --slide-rotY: 45deg;
+  pointer-events: none;
+  opacity: 1;
+  z-index: 30;
+}
+
+/* Hidden slides (N-slide support) */
+.voyage-slider-section .slide:not([data-current]):not([data-previous]):not([data-next]) {
+  --slide-scale: 0.8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Slide image brightness */
+.voyage-slider-section .slide[data-current] .slide--image {
+  filter: none;
+}
+
+.voyage-slider-section .slide:not([data-current]) .slide--image {
+  filter: none;
+}
+
+/* ---------- Slide Inner (tilt target) ---------- */
+.voyage-slider-section .slide__inner {
+  --rotX: 0;
+  --rotY: 0;
+  --bgPosX: 0%;
+  --bgPosY: 0%;
+
+  position: relative;
+  left: calc(var(--padding) / 2);
+  top: calc(var(--padding) / 2);
+  width: calc(100% - var(--padding));
+  height: calc(100% - var(--padding));
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rotX)) rotateY(var(--rotY));
+}
+
+/* ---------- Slide Image ---------- */
+.voyage-slider-section .slide--image__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+}
+
+.voyage-slider-section .slide--image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  object-fit: cover;
+  transform: translate(-50%, -50%) scale(1.25) translate3d(var(--bgPosX), var(--bgPosY), 0);
+  transition: filter var(--slide-transition-duration) var(--slide-transition-easing);
+}
+
+/* ---------- Background Slides ---------- */
+.voyage-slider-section .slide__bg {
+  position: absolute;
+  inset: -20%;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center center;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity var(--slide-transition-duration) ease,
+    transform var(--slide-transition-duration) ease;
+}
+
+.voyage-slider-section .slide__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.voyage-slider-section .slide__bg:not([data-current]) {
+  opacity: 0;
+}
+
+.voyage-slider-section .slide__bg[data-previous] {
+  transform: translateX(-10%);
+}
+
+.voyage-slider-section .slide__bg[data-next] {
+  transform: translateX(10%);
+}
+
+/* Hidden background slides */
+.voyage-slider-section .slide__bg:not([data-current]):not([data-previous]):not([data-next]) {
+  opacity: 0;
+}
+
+/* ---------- Slide Info ---------- */
+.voyage-slider-section .slide-info {
+  position: relative;
+  width: calc(var(--slide-width) * 1.5);
+  user-select: none;
+  z-index: 100;
+}
+
+.voyage-slider-section .slide-info__inner {
+  position: relative;
+  width: 100%;
+}
+
+.voyage-slider-section .slide-info--text__wrapper {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.voyage-slider-section .slide-info--text {
+  font-family: var(--font-clash-display);
+  color: #333;
+  overflow: visible;
+}
+
+.voyage-slider-section .slide-info--text span {
+  display: block;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  transition: var(--slide-transition-duration) var(--slide-transition-easing);
+  transition-property: opacity, transform;
+}
+
+.voyage-slider-section .slide-info--text a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Title */
+.voyage-slider-section .slide-info--text[data-title] {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Price */
+.voyage-slider-section .slide-info--text[data-price] {
+  margin-left: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+
+.voyage-slider-section .slide-info--text[data-price] .price {
+  color: #333;
+  font-family: var(--font-clash-display);
+}
+
+/* Current slide info — visible */
+.voyage-slider-section .slide-info[data-current] .slide-info--text span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 250ms;
+}
+
+/* Non-current slide info — hidden */
+.voyage-slider-section .slide-info:not([data-current]) .slide-info--text span {
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  transition-delay: 0ms;
+}
+
+/* Hidden info slides */
+.voyage-slider-section .slide-info:not([data-current]):not([data-previous]):not([data-next]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- View All Button ---------- */
+.voyage-slider__view-all {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 989px) {
+  .voyage-slider-section {
+    --slide-width: min(45vw, 350px);
+  }
+
+  .voyage-slider-section .slider {
+    width: calc(3 * var(--slide-width) + 100px);
+  }
+
+  .voyage-slider-section .slide-info--text[data-title] {
+    font-size: 1.2rem;
+  }
+
+  .voyage-slider-section .slide-info--text[data-price] {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .voyage-slider-section {
+    --slide-width: min(60vw, 280px);
+  }
+
+  .voyage-slider-section .slider {
+    width: calc(3 * var(--slide-width) + 70px);
+    gap: 10px;
+  }
+
+  .voyage-slider-section .slider--btn {
+    --size: 32px;
+  }
+
+  .voyage-slider-section .slide[data-current] {
+    --slide-scale: 1.1;
+  }
+
+  .voyage-slider-section .slide[data-next] {
+    --slide-tx: calc(1 * var(--slide-width) * 0.95);
+  }
+
+  .voyage-slider-section .slide[data-previous] {
+    --slide-tx: calc(-1 * var(--slide-width) * 0.95);
+  }
+
+  .voyage-slider-section .slide-info--text[data-title] {
+    font-size: 1rem;
+  }
+
+  .voyage-slider-section .slide-info--text[data-price] {
+    font-size: 0.85rem;
+  }
+
+  .voyage-slider-section .slide-info--text__wrapper {
+    padding-top: 1.5rem;
+  }
+}

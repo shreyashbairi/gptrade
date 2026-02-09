@@ -1,0 +1,403 @@
+{% comment %}
+  Voyage Slider — 3D Product Carousel
+  Displays products from a collection in an interactive 3D perspective carousel.
+{% endcomment %}
+
+{{ 'voyage-slider.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_limit = section.settings.products_to_show
+  assign total_products = collection.products.size
+  if total_products > products_limit
+    assign total_products = products_limit
+    assign more_in_collection = true
+  endif
+  assign last_index = total_products | minus: 1
+-%}
+
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=archivo@100,200,300,400,500,600,700,800,900&f[]=clash-display@200,300,400,500,600,700&display=swap">
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding isolate">
+    {%- if section.settings.title != blank -%}
+      <div class="page-width" style="margin-bottom: 1.5rem;">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">
+          {{ section.settings.title }}
+        </h2>
+      </div>
+    {%- endif -%}
+
+    {%- if collection != blank and total_products >= 3 -%}
+      <div id="voyage-slider-{{ section.id }}" class="voyage-slider-section" data-total="{{ total_products }}">
+        <div class="slider">
+          <button type="button" class="slider--btn slider--btn__prev" aria-label="{{ 'accessibility.previous_slide' | t }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="slides__wrapper">
+            {%- comment -%} Product slides {%- endcomment -%}
+            <div class="slides">
+              {%- for product in collection.products limit: products_limit -%}
+                <div class="slide"
+                  {%- if forloop.index0 == 0 %} data-current{% endif -%}
+                  {%- if forloop.index0 == 1 %} data-next{% endif -%}
+                  {%- if forloop.index0 == last_index and total_products > 2 %} data-previous{% endif -%}
+                  data-index="{{ forloop.index0 }}"
+                >
+                  <div class="slide__inner">
+                    <a href="{{ product.url }}" class="slide--image__wrapper">
+                      {%- if product.featured_image -%}
+                        <img
+                          class="slide--image"
+                          src="{{ product.featured_image | image_url: width: 800 }}"
+                          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                          width="800"
+                          height="{{ 800 | divided_by: product.featured_image.aspect_ratio | round }}"
+                          loading="{% if forloop.index0 < 3 %}eager{% else %}lazy{% endif %}"
+                        >
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'slide--image placeholder-svg' }}
+                      {%- endif -%}
+                    </a>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {%- comment -%} Background blur layers {%- endcomment -%}
+            {%- for product in collection.products limit: products_limit -%}
+              {%- if product.featured_image -%}
+                <div class="slide__bg"
+                  style="--bg: url({{ product.featured_image | image_url: width: 1200 }});"
+                  {%- if forloop.index0 == 0 %} data-current{% endif -%}
+                  {%- if forloop.index0 == 1 %} data-next{% endif -%}
+                  {%- if forloop.index0 == last_index and total_products > 2 %} data-previous{% endif -%}
+                  data-index="{{ forloop.index0 }}"
+                ></div>
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- comment -%} Info overlays (product title + price) {%- endcomment -%}
+            <div class="slides--infos">
+              {%- for product in collection.products limit: products_limit -%}
+                <div class="slide-info"
+                  {%- if forloop.index0 == 0 %} data-current{% endif -%}
+                  {%- if forloop.index0 == 1 %} data-next{% endif -%}
+                  {%- if forloop.index0 == last_index and total_products > 2 %} data-previous{% endif -%}
+                  data-index="{{ forloop.index0 }}"
+                >
+                  <div class="slide-info__inner">
+                    <div class="slide-info--text__wrapper">
+                      <div class="slide-info--text" data-title>
+                        <span>
+                          <a href="{{ product.url }}">{{ product.title }}</a>
+                        </span>
+                      </div>
+                      <div class="slide-info--text" data-price>
+                        <span>
+                          {%- render 'price', product: product -%}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <button type="button" class="slider--btn slider--btn__next" aria-label="{{ 'accessibility.next_slide' | t }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {%- if section.settings.show_view_all and more_in_collection -%}
+        <div class="voyage-slider__view-all page-width">
+          <a
+            href="{{ collection.url }}"
+            class="{% if section.settings.view_all_style == 'link' %}link underlined-link{% elsif section.settings.view_all_style == 'outline' %}button button--secondary{% else %}button{% endif %}"
+          >
+            {{ 'sections.featured_collection.view_all' | t }}
+          </a>
+        </div>
+      {%- endif -%}
+
+    {%- elsif collection == blank -%}
+      <div class="page-width">
+        <p>{{ 'sections.featured_collection.no_collection' | t }}</p>
+      </div>
+    {%- else -%}
+      <div class="page-width">
+        <p>This slider requires at least 3 products in the collection.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+(function() {
+  var container = document.getElementById('voyage-slider-{{ section.id }}');
+  if (!container) return;
+
+  var totalSlides = parseInt(container.getAttribute('data-total'), 10);
+  if (!totalSlides || totalSlides < 3) return;
+
+  /* ---- Utilities ---- */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function wrap(n, max) { return ((n % max) + max) % max; }
+
+  function Vec2(x, y) {
+    this.x = x || 0;
+    this.y = y || 0;
+  }
+  Vec2.prototype.set = function(x, y) { this.x = x; this.y = y; };
+  Vec2.prototype.lerp = function(v, t) {
+    this.x = lerp(this.x, v.x, t);
+    this.y = lerp(this.y, v.y, t);
+  };
+
+  /* ---- Tilt Effect ---- */
+  function tilt(trigger, targets) {
+    var lerpAmount = 0.06;
+    var rotCurrent = new Vec2(), rotTarget = new Vec2();
+    var bgCurrent = new Vec2(), bgTarget = new Vec2();
+    var rafId;
+
+    function tick() {
+      rotCurrent.lerp(rotTarget, lerpAmount);
+      bgCurrent.lerp(bgTarget, lerpAmount);
+      for (var i = 0; i < targets.length; i++) {
+        targets[i].style.setProperty('--rotX', rotCurrent.y.toFixed(2) + 'deg');
+        targets[i].style.setProperty('--rotY', rotCurrent.x.toFixed(2) + 'deg');
+        targets[i].style.setProperty('--bgPosX', bgCurrent.x.toFixed(2) + '%');
+        targets[i].style.setProperty('--bgPosY', bgCurrent.y.toFixed(2) + '%');
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    trigger.addEventListener('mousemove', function(e) {
+      lerpAmount = 0.1;
+      for (var i = 0; i < targets.length; i++) {
+        var ox = (e.offsetX - targets[i].clientWidth * 0.5) / (Math.PI * 3);
+        var oy = -(e.offsetY - targets[i].clientHeight * 0.5) / (Math.PI * 4);
+        rotTarget.set(ox, oy);
+        bgTarget.set(-ox * 0.3, oy * 0.3);
+      }
+    });
+
+    trigger.addEventListener('mouseleave', function() {
+      lerpAmount = 0.06;
+      rotTarget.set(0, 0);
+      bgTarget.set(0, 0);
+    });
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ---- Main Init ---- */
+  function initSlider() {
+    var slides = Array.prototype.slice.call(container.querySelectorAll('.slide'));
+    var infos = Array.prototype.slice.call(container.querySelectorAll('.slide-info'));
+    var bgs = Array.prototype.slice.call(container.querySelectorAll('.slide__bg'));
+    var prevBtn = container.querySelector('.slider--btn__prev');
+    var nextBtn = container.querySelector('.slider--btn__next');
+
+    var currentIndex = 0;
+
+    /* Apply tilt to each slide */
+    slides.forEach(function(slide, i) {
+      var inner = slide.querySelector('.slide__inner');
+      var infoInner = infos[i] ? infos[i].querySelector('.slide-info__inner') : null;
+      var targets = [inner];
+      if (infoInner) targets.push(infoInner);
+      tilt(slide, targets);
+    });
+
+    /* Set state attributes on the 3 visible slides */
+    function setState() {
+      var prevIndex = wrap(currentIndex - 1, totalSlides);
+      var nextIndex = wrap(currentIndex + 1, totalSlides);
+
+      var allEls = slides.concat(infos).concat(bgs);
+      for (var i = 0; i < allEls.length; i++) {
+        allEls[i].removeAttribute('data-current');
+        allEls[i].removeAttribute('data-previous');
+        allEls[i].removeAttribute('data-next');
+      }
+
+      function setAttr(arr, idx, attr) {
+        if (arr[idx]) arr[idx].setAttribute(attr, '');
+      }
+
+      setAttr(slides, currentIndex, 'data-current');
+      setAttr(slides, prevIndex, 'data-previous');
+      setAttr(slides, nextIndex, 'data-next');
+
+      setAttr(infos, currentIndex, 'data-current');
+      setAttr(infos, prevIndex, 'data-previous');
+      setAttr(infos, nextIndex, 'data-next');
+
+      setAttr(bgs, currentIndex, 'data-current');
+      setAttr(bgs, prevIndex, 'data-previous');
+      setAttr(bgs, nextIndex, 'data-next');
+
+      /* Z-index for proper stacking */
+      slides[currentIndex].style.zIndex = '20';
+      slides[prevIndex].style.zIndex = '30';
+      slides[nextIndex].style.zIndex = '10';
+    }
+
+    function changeSlide(direction) {
+      currentIndex = wrap(currentIndex + direction, totalSlides);
+      setState();
+    }
+
+    prevBtn.addEventListener('click', function() { changeSlide(-1); });
+    nextBtn.addEventListener('click', function() { changeSlide(1); });
+
+    /* Keyboard navigation */
+    container.setAttribute('tabindex', '0');
+    container.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') { changeSlide(-1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { changeSlide(1); e.preventDefault(); }
+    });
+
+    /* Set initial state immediately */
+    setState();
+  }
+
+  /* Start when DOM is ready */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlider);
+  } else {
+    initSlider();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Voyage Slider",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 3,
+      "max": 25,
+      "step": 1,
+      "default": 8,
+      "label": "Maximum products to show"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Featured Products",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "header",
+      "content": "View all button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Show \"View all\" button"
+    },
+    {
+      "type": "select",
+      "id": "view_all_style",
+      "label": "Button style",
+      "options": [
+        { "value": "link", "label": "Link" },
+        { "value": "outline", "label": "Outline" },
+        { "value": "solid", "label": "Solid" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Voyage Slider"
+    }
+  ]
+}
+{% endschema %}
