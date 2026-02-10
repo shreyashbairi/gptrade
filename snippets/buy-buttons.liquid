@@ -114,6 +114,27 @@
     </div>
   {%- endif -%}
 
+  {%- if product.available -%}
+    <div class="product__delivery-estimate" style="margin-top: 1.2rem; font-size: 1.5rem; color: var(--color-foreground); display: flex; align-items: center; gap: 0.5rem;">
+      <span class="svg-wrapper" style="flex-shrink: 0; width: 20px; height: 20px;">
+        {{ 'icon-truck.svg' | inline_asset_content }}
+      </span>
+      <span>Order now to get it by <strong class="delivery-date"></strong></span>
+    </div>
+    <script>
+      (function() {
+        var d = new Date();
+        d.setDate(d.getDate() + 7);
+        var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        var dd = String(d.getDate()).padStart(2, '0');
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var yy = String(d.getFullYear()).slice(-2);
+        document.currentScript.previousElementSibling.querySelector('.delivery-date').textContent =
+          days[d.getDay()] + ', ' + dd + '/' + mm + '/' + yy;
+      })();
+    </script>
+  {%- endif -%}
+
   {%- if show_pickup_availability -%}
     {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 

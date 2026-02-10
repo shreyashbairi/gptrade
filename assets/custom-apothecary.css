@@ -251,3 +251,78 @@ html {
     transform: none;
   }
 }
+
+/* ============================================
+   FREE SHIPPING PROGRESS BAR
+   ============================================ */
+.free-shipping-bar {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(26, 26, 46, 0.08);
+}
+
+.free-shipping-bar__message {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-foreground);
+}
+
+.free-shipping-bar__message--success {
+  color: #3A6B35;
+  font-weight: 600;
+}
+
+.free-shipping-bar__track {
+  background: rgba(26, 26, 46, 0.1);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.free-shipping-bar__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #3A6B35;
+  transition: width 0.4s ease;
+}
+
+.free-shipping-bar__fill--complete {
+  background: #D4A853;
+}
+
+/* ============================================
+   MARKETPLACE BUTTONS SECTION
+   ============================================ */
+.marketplace-buttons {
+  text-align: center;
+}
+
+.marketplace-buttons__heading {
+  margin-bottom: 1.5rem;
+}
+
+.marketplace-buttons__grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.marketplace-buttons__link {
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.marketplace-buttons__link:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.marketplace-buttons__link img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}

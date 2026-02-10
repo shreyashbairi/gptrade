@@ -91,7 +91,7 @@
           "type": "column",
           "settings": {
             "title": "Free Shipping",
-            "text": "<p>Complimentary delivery on orders over AED 150 across the UAE</p>",
+            "text": "<p>Complimentary delivery on orders over Dhs 99 across the UAE</p>",
             "link_label": "",
             "link": ""
           }
@@ -192,6 +192,18 @@
         "padding_bottom": 48
       }
     },
+    "marketplace_buttons": {
+      "type": "marketplace-buttons",
+      "settings": {
+        "heading": "Also available on",
+        "heading_size": "h2",
+        "amazon_width": 180,
+        "noon_width": 180,
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
     "rich_text_usp": {
       "type": "rich-text",
       "blocks": {
@@ -274,6 +286,7 @@
     "trust_bar",
     "voyage_slider",
     "how_it_works",
+    "marketplace_buttons",
     "rich_text_usp",
     "newsletter_section"
   ]
