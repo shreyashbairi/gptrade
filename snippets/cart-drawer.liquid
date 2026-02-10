@@ -499,7 +499,7 @@
         <!-- Start blocks -->
         <!-- Subtotals -->
 
-        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+        <div class="cart-drawer__footer" id="CartDrawer-Footer" {{ block.shopify_attributes }}>
           {%- assign free_shipping_threshold_bar = 9900 -%}
           {%- assign cart_total_bar = cart.total_price -%}
           {%- assign remaining_bar = free_shipping_threshold_bar | minus: cart_total_bar -%}
