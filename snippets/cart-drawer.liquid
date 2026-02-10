@@ -503,12 +503,7 @@
           {%- assign free_shipping_threshold_bar = 9900 -%}
           {%- assign cart_total_bar = cart.total_price -%}
           {%- assign remaining_bar = free_shipping_threshold_bar | minus: cart_total_bar -%}
-          {%- assign progress_pct = cart_total_bar | times: 100.0 | divided_by: free_shipping_threshold_bar | round -%}
-          {%- if progress_pct > 100 -%}{%- assign progress_pct = 100 -%}{%- endif -%}
 
-          <style>
-            .free-shipping-fill--dynamic { width: {{ progress_pct }}% !important; }
-          </style>
           <div style="padding: 1rem 1.5rem; text-align: center; border-bottom: 1px solid rgba(26,26,46,0.08);">
             {%- if remaining_bar <= 0 -%}
               <p style="margin: 0 0 0.8rem; font-size: 1.53rem; font-weight: 600; letter-spacing: 0.02em; color: #3A6B35;">
@@ -520,7 +515,7 @@
               </p>
             {%- endif -%}
             <div style="background: rgba(26,26,46,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
-              <div class="free-shipping-fill--dynamic" style="height: 8px; border-radius: 4px; background: #3A6B35; transition: width 0.4s ease;"></div>
+              <div style="height: 8px; border-radius: 4px; background: #3A6B35; transition: width 0.4s ease; width: min(calc({{ cart_total_bar }} * 100% / {{ free_shipping_threshold_bar }}), 100%);"></div>
             </div>
           </div>
 
