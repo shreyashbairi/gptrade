@@ -253,43 +253,15 @@ html {
 }
 
 /* ============================================
-   FREE SHIPPING PROGRESS BAR
+   FOOTER SOCIAL ICONS — LARGER
    ============================================ */
-.free-shipping-bar {
-  padding: 1rem 1.5rem;
-  text-align: center;
-  border-bottom: 1px solid rgba(26, 26, 46, 0.08);
+.footer .list-social__item .icon {
+  height: 3.2rem;
+  width: 3.2rem;
 }
 
-.free-shipping-bar__message {
-  margin: 0 0 0.8rem;
-  font-size: 1.53rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--color-foreground);
-}
-
-.free-shipping-bar__message--success {
-  color: #3A6B35;
-  font-weight: 600;
-}
-
-.free-shipping-bar__track {
-  background: rgba(26, 26, 46, 0.1);
-  height: 8px;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.free-shipping-bar__fill {
-  height: 100%;
-  border-radius: 4px;
-  background: #3A6B35;
-  transition: width 0.4s ease;
-}
-
-.free-shipping-bar__fill--complete {
-  background: #3A6B35;
+.footer .list-social__link {
+  padding: 1.2rem;
 }
 
 /* ============================================
