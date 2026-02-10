@@ -110,8 +110,8 @@
     "brand_headline": "Professional-Grade Plant Nutrition",
     "brand_description": "<p>We bridge the gap between industrial-strength agriculture and home plant care. Our formulas deliver visible growth results where others fail — trusted by 500+ nurseries across the UAE.</p>",
     "brand_image_width": 100,
-    "social_facebook_link": "https://facebook.com/yourpage",
-    "social_instagram_link": "https://instagram.com/yourpage",
+    "social_facebook_link": "https://www.facebook.com/people/The-Green-Planet-Grow/61584457550590/",
+    "social_instagram_link": "https://www.instagram.com/fertilizer_gardener/",
     "social_youtube_link": "",
     "social_tiktok_link": "",
     "social_twitter_link": "",
@@ -146,68 +146,68 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#FAFAF7",
+          "background": "#fafaf7",
           "background_gradient": "",
-          "text": "#1A1A2E",
-          "button": "#3A6B35",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#1A1A2E",
-          "shadow": "#1A1A2E"
+          "text": "#1a1a2e",
+          "button": "#3a6b35",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#1a1a2e",
+          "shadow": "#1a1a2e"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#F0F4ED",
+          "background": "#f0f4ed",
           "background_gradient": "",
-          "text": "#1A1A2E",
-          "button": "#3A6B35",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#1A1A2E",
-          "shadow": "#1A1A2E"
+          "text": "#1a1a2e",
+          "button": "#3a6b35",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#1a1a2e",
+          "shadow": "#1a1a2e"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#1A1A2E",
+          "background": "#1a1a2e",
           "background_gradient": "",
-          "text": "#F0F4ED",
-          "button": "#D4A853",
-          "button_label": "#1A1A2E",
-          "secondary_button_label": "#F0F4ED",
-          "shadow": "#0D0D1A"
+          "text": "#f0f4ed",
+          "button": "#d4a853",
+          "button_label": "#1a1a2e",
+          "secondary_button_label": "#f0f4ed",
+          "shadow": "#0d0d1a"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#C44536",
+          "background": "#c44536",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
-          "button_label": "#C44536",
-          "secondary_button_label": "#FFFFFF",
-          "shadow": "#8B3025"
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#c44536",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#8b3025"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#3A6B35",
+          "background": "#3a6b35",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#D4A853",
-          "button_label": "#1A1A2E",
-          "secondary_button_label": "#FFFFFF",
-          "shadow": "#2D5016"
+          "text": "#ffffff",
+          "button": "#d4a853",
+          "button_label": "#1a1a2e",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#2d5016"
         }
       },
       "scheme-forest-terracotta": {
         "settings": {
-          "background": "#FAFAF7",
+          "background": "#fafaf7",
           "background_gradient": "",
-          "text": "#1A1A2E",
-          "button": "#3A6B35",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#3A6B35",
-          "shadow": "#D4A853"
+          "text": "#1a1a2e",
+          "button": "#3a6b35",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#3a6b35",
+          "shadow": "#d4a853"
         }
       }
     }
