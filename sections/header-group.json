@@ -34,12 +34,20 @@
             "text": "🔬 Lab-Tested Formulas — Desert Adapted for the GCC Climate",
             "link": "shopify://blogs/gardening-guide"
           }
+        },
+        "announcement-bar-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "👤 Register & Get 5% Off Every Order — Members Save More!",
+            "link": "/account/register"
+          }
         }
       },
       "block_order": [
         "announcement-bar-0",
         "announcement-bar-1",
-        "announcement-bar-2"
+        "announcement-bar-2",
+        "announcement-bar-3"
       ],
       "settings": {
         "auto_rotate": true,

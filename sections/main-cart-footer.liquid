@@ -58,6 +58,20 @@
                   {%- endif -%}
                 </div>
 
+                {%- if customer -%}
+                  <div style="padding: 1rem 0; text-align: center; margin-bottom: 0.8rem; background: linear-gradient(135deg, rgba(58,107,53,0.08), rgba(212,168,83,0.08)); border-radius: 8px;">
+                    <p style="margin: 0; font-size: 1.4rem; font-weight: 600; color: #3A6B35;">
+                      &#10003; Your 5% member discount applies at checkout
+                    </p>
+                  </div>
+                {%- elsif shop.customer_accounts_enabled -%}
+                  <div style="padding: 1rem 0; text-align: center; margin-bottom: 0.8rem; background: linear-gradient(135deg, rgba(212,168,83,0.06), rgba(58,107,53,0.06)); border-radius: 8px;">
+                    <p style="margin: 0; font-size: 1.4rem; color: var(--color-foreground);">
+                      <a href="/account/register" style="color: #D4A853; font-weight: 600; text-decoration: underline;">Register</a> or <a href="/account/login" style="color: #D4A853; font-weight: 600; text-decoration: underline;">Log in</a> to get <strong>5% off</strong> your order
+                    </p>
+                  </div>
+                {%- endif -%}
+
                 <div class="totals">
                   <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }} <small style="font-weight: normal; font-size: 0.75em;">(5% Tax incl.)</small></h2>
                   <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
