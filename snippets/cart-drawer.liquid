@@ -504,6 +504,11 @@
           {%- assign cart_total_bar = cart.total_price -%}
           {%- assign remaining_bar = free_shipping_threshold_bar | minus: cart_total_bar -%}
 
+          {%- assign shipping_progress_pct = cart_total_bar | times: 100 | divided_by: free_shipping_threshold_bar -%}
+          {%- if shipping_progress_pct > 100 -%}
+            {%- assign shipping_progress_pct = 100 -%}
+          {%- endif -%}
+
           <div style="padding: 0.8rem 1.5rem; text-align: center; border-bottom: 1px solid rgba(26,26,46,0.08);">
             {%- if remaining_bar <= 0 -%}
               <p style="margin: 0; font-size: 1.53rem; font-weight: 600; letter-spacing: 0.02em; color: #3A6B35;">
@@ -514,6 +519,11 @@
                 You're {{ remaining_bar | money }} away from free shipping!
               </p>
             {%- endif -%}
+            <div class="free-shipping-bar" style="margin-top: 0.6rem;">
+              <div class="free-shipping-bar__track">
+                <div class="free-shipping-bar__fill" style="width: {{ shipping_progress_pct }}%;"></div>
+              </div>
+            </div>
           </div>
 
           <div>
