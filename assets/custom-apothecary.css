@@ -262,8 +262,8 @@ html {
 }
 
 .free-shipping-bar__message {
-  margin: 0 0 0.6rem;
-  font-size: 0.85rem;
+  margin: 0 0 0.8rem;
+  font-size: 1.53rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--color-foreground);
@@ -276,20 +276,20 @@ html {
 
 .free-shipping-bar__track {
   background: rgba(26, 26, 46, 0.1);
-  height: 6px;
-  border-radius: 3px;
+  height: 8px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
 .free-shipping-bar__fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #3A6B35;
   transition: width 0.4s ease;
 }
 
 .free-shipping-bar__fill--complete {
-  background: #D4A853;
+  background: #3A6B35;
 }
 
 /* ============================================
