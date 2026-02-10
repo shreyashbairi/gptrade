@@ -15,7 +15,58 @@
   .drawer {
     visibility: hidden;
   }
+  .shipping-progress-wrap {
+    background: rgba(26,26,46,0.1);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+  .shipping-progress-bar {
+    background: #3A6B35;
+    height: 8px;
+    border-radius: 4px;
+    width: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: width 0.6s ease;
+  }
 </style>
+
+<script>
+  function updateShippingProgressBar() {
+    var wrap = document.querySelector('.shipping-progress-wrap');
+    if (!wrap) return;
+    var total = parseFloat(wrap.getAttribute('data-cart-total')) || 0;
+    var threshold = parseFloat(wrap.getAttribute('data-threshold')) || 9900;
+    var pct = Math.min((total / threshold) * 100, 100);
+    var bar = wrap.querySelector('.shipping-progress-bar');
+    if (bar) bar.style.width = pct + '%';
+  }
+
+  // Run on initial load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateShippingProgressBar);
+  } else {
+    updateShippingProgressBar();
+  }
+
+  // Watch for AJAX replacements of the cart drawer footer
+  var shippingBarObserver = new MutationObserver(function() {
+    updateShippingProgressBar();
+  });
+  function startShippingBarObserver() {
+    var target = document.querySelector('cart-drawer') || document.body;
+    shippingBarObserver.observe(target, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startShippingBarObserver);
+  } else {
+    startShippingBarObserver();
+  }
+</script>
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
@@ -514,8 +565,8 @@
                 You're {{ remaining_bar | money }} away from free shipping!
               </p>
             {%- endif -%}
-            <div style="background: rgba(26,26,46,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
-              <div style="height: 8px; border-radius: 4px; background: #3A6B35; transition: width 0.4s ease; width: min(calc({{ cart_total_bar }} * 100% / {{ free_shipping_threshold_bar }}), 100%);"></div>
+            <div class="shipping-progress-wrap" data-cart-total="{{ cart_total_bar }}" data-threshold="{{ free_shipping_threshold_bar }}">
+              <div class="shipping-progress-bar"></div>
             </div>
           </div>
 
