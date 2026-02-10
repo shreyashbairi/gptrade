@@ -10,6 +10,7 @@
 
     <div class="marketplace-buttons__grid">
       {%- if section.settings.amazon_image != blank -%}
+        {%- assign amazon_style = 'max-width: ' | append: section.settings.amazon_width | append: 'px; display: block;' -%}
         <a
           href="{{ section.settings.amazon_link | default: '#' }}"
           class="marketplace-buttons__link"
@@ -23,7 +24,7 @@
             | image_tag:
               loading: 'lazy',
               widths: '100, 200, 300, 400',
-              style: 'max-width: ' | append: section.settings.amazon_width | append: 'px; display: block;'
+              style: amazon_style
           }}
         </a>
       {%- else -%}
@@ -39,6 +40,7 @@
       {%- endif -%}
 
       {%- if section.settings.noon_image != blank -%}
+        {%- assign noon_style = 'max-width: ' | append: section.settings.noon_width | append: 'px; display: block;' -%}
         <a
           href="{{ section.settings.noon_link | default: '#' }}"
           class="marketplace-buttons__link"
@@ -52,7 +54,7 @@
             | image_tag:
               loading: 'lazy',
               widths: '100, 200, 300, 400',
-              style: 'max-width: ' | append: section.settings.noon_width | append: 'px; display: block;'
+              style: noon_style
           }}
         </a>
       {%- else -%}
