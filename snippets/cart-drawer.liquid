@@ -503,10 +503,8 @@
           {%- assign free_shipping_threshold_bar = 9900 -%}
           {%- assign cart_total_bar = cart.total_price -%}
           {%- assign remaining_bar = free_shipping_threshold_bar | minus: cart_total_bar -%}
-          {%- assign progress_pct = cart_total_bar | times: 100.0 | divided_by: free_shipping_threshold_bar | round -%}
-          {%- if progress_pct > 100 -%}{%- assign progress_pct = 100 -%}{%- endif -%}
 
-          <div id="free-shipping-bar" style="padding: 1rem 1.5rem; text-align: center; border-bottom: 1px solid rgba(26,26,46,0.08);">
+          <div id="free-shipping-bar" data-cart-total="{{ cart_total_bar }}" data-threshold="{{ free_shipping_threshold_bar }}" style="padding: 1rem 1.5rem; text-align: center; border-bottom: 1px solid rgba(26,26,46,0.08);">
             {%- if remaining_bar <= 0 -%}
               <p style="margin: 0 0 0.8rem; font-size: 1.53rem; font-weight: 600; letter-spacing: 0.02em; color: #3A6B35;">
                 You've unlocked free shipping!
@@ -517,9 +515,20 @@
               </p>
             {%- endif -%}
             <div style="background: rgba(26,26,46,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
-              <div style="width: {{ progress_pct }}%; height: 8px; border-radius: 4px; background: #3A6B35; transition: width 0.4s ease;"></div>
+              <div id="free-shipping-fill" style="height: 8px; border-radius: 4px; background: #3A6B35; transition: width 0.4s ease; width: 0%;"></div>
             </div>
           </div>
+          <script>
+            (function() {
+              var bar = document.getElementById('free-shipping-bar');
+              if (!bar) return;
+              var total = parseInt(bar.getAttribute('data-cart-total'), 10) || 0;
+              var threshold = parseInt(bar.getAttribute('data-threshold'), 10) || 9900;
+              var pct = Math.min(Math.round((total / threshold) * 100), 100);
+              var fill = bar.querySelector('#free-shipping-fill');
+              if (fill) fill.style.width = pct + '%';
+            })();
+          </script>
 
           <div>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
