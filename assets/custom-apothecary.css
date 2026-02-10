@@ -199,6 +199,10 @@ body {
   background: #3A6B35;
   border-radius: 4px;
   transition: width 0.4s ease;
+  display: block;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
 }
 
 
