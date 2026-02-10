@@ -503,21 +503,21 @@
           {%- assign free_shipping_threshold_bar = 9900 -%}
           {%- assign cart_total_bar = cart.total_price -%}
           {%- assign remaining_bar = free_shipping_threshold_bar | minus: cart_total_bar -%}
-          {%- assign progress_pct = cart_total_bar | times: 100 | divided_by: free_shipping_threshold_bar -%}
+          {%- assign progress_pct = cart_total_bar | times: 100.0 | divided_by: free_shipping_threshold_bar | round -%}
           {%- if progress_pct > 100 -%}{%- assign progress_pct = 100 -%}{%- endif -%}
 
-          <div class="free-shipping-bar" id="free-shipping-bar">
+          <div id="free-shipping-bar" style="padding: 1rem 1.5rem; text-align: center; border-bottom: 1px solid rgba(26,26,46,0.08);">
             {%- if remaining_bar <= 0 -%}
-              <p class="free-shipping-bar__message free-shipping-bar__message--success">
+              <p style="margin: 0 0 0.8rem; font-size: 1.53rem; font-weight: 600; letter-spacing: 0.02em; color: #3A6B35;">
                 You've unlocked free shipping!
               </p>
             {%- else -%}
-              <p class="free-shipping-bar__message">
+              <p style="margin: 0 0 0.8rem; font-size: 1.53rem; font-weight: 500; letter-spacing: 0.02em; color: var(--color-foreground);">
                 You're {{ remaining_bar | money }} away from free shipping!
               </p>
             {%- endif -%}
-            <div class="free-shipping-bar__track">
-              <div class="free-shipping-bar__fill{% if remaining_bar <= 0 %} free-shipping-bar__fill--complete{% endif %}" style="width: {{ progress_pct }}%;"></div>
+            <div style="background: rgba(26,26,46,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
+              <div style="width: {{ progress_pct }}%; height: 8px; border-radius: 4px; background: #3A6B35; transition: width 0.4s ease;"></div>
             </div>
           </div>
 
