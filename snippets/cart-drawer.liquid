@@ -519,11 +519,7 @@
                 You're {{ remaining_bar | money }} away from free shipping!
               </p>
             {%- endif -%}
-            <div class="free-shipping-bar" style="margin-top: 0.6rem;">
-              <div class="free-shipping-bar__track">
-                <div class="free-shipping-bar__fill" style="width: {{ shipping_progress_pct }}%;">&nbsp;</div>
-              </div>
-            </div>
+            <div style="margin-top: 0.6rem; width: 100%; height: 8px; border-radius: 4px; background: linear-gradient(to right, #3A6B35 {{ shipping_progress_pct }}%, #e0e0e0 {{ shipping_progress_pct }}%);"></div>
           </div>
 
           <div>
