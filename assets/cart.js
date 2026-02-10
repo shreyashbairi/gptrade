@@ -119,30 +119,78 @@ class CartItems extends HTMLElement {
     }
   }
 
+  // getSectionsToRender() {
+  //   return [
+  //     {
+  //       id: 'main-cart-items',
+  //       section: document.getElementById('main-cart-items').dataset.id,
+  //       selector: '.js-contents',
+  //     },
+  //     {
+  //       id: 'cart-icon-bubble',
+  //       section: 'cart-icon-bubble',
+  //       selector: '.shopify-section',
+  //     },
+  //     {
+  //       id: 'cart-live-region-text',
+  //       section: 'cart-live-region-text',
+  //       selector: '.shopify-section',
+  //     },
+  //     {
+  //       id: 'main-cart-footer',
+  //       section: document.getElementById('main-cart-footer').dataset.id,
+  //       selector: '.js-contents',
+  //     },
+  //     {
+  //       id: 'CartDrawer-Footer',
+  //       section: 'cart-drawer',
+  //       selector: '#CartDrawer-Footer'
+  //     },
+  //   ];
+  // }
+
   getSectionsToRender() {
-    return [
-      {
-        id: 'main-cart-items',
-        section: document.getElementById('main-cart-items').dataset.id,
-        selector: '.js-contents',
-      },
-      {
-        id: 'cart-icon-bubble',
-        section: 'cart-icon-bubble',
-        selector: '.shopify-section',
-      },
-      {
-        id: 'cart-live-region-text',
-        section: 'cart-live-region-text',
-        selector: '.shopify-section',
-      },
-      {
-        id: 'main-cart-footer',
-        section: document.getElementById('main-cart-footer').dataset.id,
-        selector: '.js-contents',
-      },
-    ];
+  const sections = [
+    {
+      id: 'cart-icon-bubble',
+      section: 'cart-icon-bubble',
+      selector: '.shopify-section',
+    },
+    {
+      id: 'cart-live-region-text',
+      section: 'cart-live-region-text',
+      selector: '.shopify-section',
+    },
+    {
+      id: 'CartDrawer-Footer',
+      section: 'cart-drawer',
+      selector: '#CartDrawer-Footer'
+    }
+  ];
+
+  // Only add Main Cart Items if we are actually on the Cart Page
+  const cartItems = document.getElementById('main-cart-items');
+  if (cartItems) {
+    sections.push({
+      id: 'main-cart-items',
+      section: cartItems.dataset.id,
+      selector: '.js-contents',
+    });
   }
+
+  // Only add Main Cart Footer if we are actually on the Cart Page
+  const cartFooter = document.getElementById('main-cart-footer');
+  if (cartFooter) {
+    sections.push({
+      id: 'main-cart-footer',
+      section: cartFooter.dataset.id,
+      selector: '.js-contents',
+    });
+  }
+
+  return sections;
+}
+  
 
   updateQuantity(line, quantity, event, name, variantId) {
     const eventTarget = event.currentTarget instanceof CartRemoveButton ? 'clear' : 'change';
