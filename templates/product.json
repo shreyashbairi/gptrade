@@ -49,11 +49,22 @@
           "type": "description",
           "settings": {}
         },
+        "collapsible_tab_Nbat7B": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Collapsible row",
+            "icon": "check_mark",
+            "use_product_description": true,
+            "content": "",
+            "page": ""
+          }
+        },
         "collapsible_howto": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "How to Use",
             "icon": "watering_can",
+            "use_product_description": false,
             "content": "<p>Refer to the dosage instructions on the product packaging. Our concentrated formulas require less product for better results.</p>",
             "page": ""
           }
@@ -63,6 +74,7 @@
           "settings": {
             "heading": "Shipping & Returns",
             "icon": "truck",
+            "use_product_description": false,
             "content": "<p>Free shipping on orders over AED 99. Standard delivery within 5 business days across the UAE. 30-day satisfaction guarantee on all products.</p>",
             "page": ""
           }
@@ -82,6 +94,7 @@
         "quantity_selector",
         "buy_buttons",
         "description",
+        "collapsible_tab_Nbat7B",
         "collapsible_howto",
         "collapsible_shipping",
         "share"
