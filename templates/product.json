@@ -64,7 +64,7 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "How to Use",
-            "icon": "watering_can",
+            "icon": "ruler",
             "use_product_description": false,
             "content": "<p>Refer to the dosage instructions on the product packaging. Our concentrated formulas require less product for better results.</p>",
             "page": ""
