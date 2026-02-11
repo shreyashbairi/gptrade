@@ -52,7 +52,7 @@
         "collapsible_tab_Nbat7B": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Collapsible row",
+            "heading": "Product Description",
             "icon": "check_mark",
             "use_product_description": true,
             "content": "",
