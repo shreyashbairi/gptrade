@@ -23,7 +23,7 @@
           "type": "text",
           "settings": {
             "text": "Professional-grade plant nutrition adapted for the home. Trusted by 500+ nurseries across the UAE.",
-            "text_style": "body"
+            "text_style": "subtitle"
           }
         },
         "button": {
@@ -130,8 +130,8 @@
         "show_view_all": true,
         "view_all_style": "outline",
         "color_scheme": "scheme-forest-terracotta",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "how_it_works": {
@@ -188,8 +188,8 @@
         "mobile_content_alignment": "left",
         "section_color_scheme": "scheme-1",
         "row_color_scheme": "scheme-forest-terracotta",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "marketplace_buttons": {
@@ -204,8 +204,8 @@
         "noon_link": "https://www.noon.com/uae-en/p-291205/?utm_source=c1000088L&utm_medium=cpc&utm_campaign=C1000170266N_ae_en_web_noonbrandedxxexactbroadmatchxxxxsembrandedxx01042025_noon_web_c1000088l_remarketing_sembranded_&gclid=CjwKCAiAqKbMBhBmEiwAZ3UboKwvCDK_Atsh-gyDlITbFbW2N9Fjxrr30JZBa8PpkR0kqfqu1BUhvRoCLvMQAvD_BwE",
         "noon_width": 200,
         "color_scheme": "scheme-forest-terracotta",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "rich_text_usp": {
