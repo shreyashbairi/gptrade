@@ -28,41 +28,78 @@
 
 <script>
   (function() {
-    function initRadioCategorySelectors() {
-      document.querySelectorAll('.radio-category-selector input[type="radio"]').forEach(function(radio) {
-        radio.addEventListener('click', function(e) {
-          if (this.dataset.wasChecked === 'true') {
-            this.checked = false;
-            this.dataset.wasChecked = 'false';
-            this.dispatchEvent(new Event('input', { bubbles: true }));
+    function syncRadioStateFromURL() {
+      var params = new URLSearchParams(window.location.search);
+      document.querySelectorAll('.radio-category-selector').forEach(function(selector) {
+        var radios = selector.querySelectorAll('input[type="radio"]');
+        var anyActive = false;
+        radios.forEach(function(radio) {
+          var values = params.getAll(radio.name);
+          if (values.indexOf(radio.value) !== -1) {
+            radio.checked = true;
+            radio.dataset.wasChecked = 'true';
+            anyActive = true;
           } else {
-            document.querySelectorAll('input[name="' + this.name + '"]').forEach(function(r) {
-              r.dataset.wasChecked = 'false';
-            });
-            this.dataset.wasChecked = 'true';
+            radio.checked = false;
+            radio.dataset.wasChecked = 'false';
           }
         });
       });
+    }
 
-      document.querySelectorAll('.radio-category-selector input[type="radio"]:checked').forEach(function(radio) {
-        radio.dataset.wasChecked = 'true';
+    function initRadioCategorySelectors() {
+      var selectors = document.querySelectorAll('.radio-category-selector');
+      selectors.forEach(function(selector) {
+        if (selector.dataset.initialized) return;
+        selector.dataset.initialized = 'true';
+
+        var radios = selector.querySelectorAll('input[type="radio"]');
+        radios.forEach(function(radio) {
+          radio.addEventListener('click', function() {
+            var form = document.getElementById(this.getAttribute('form') || '{{ form_id }}');
+            if (!form) return;
+
+            if (this.dataset.wasChecked === 'true') {
+              this.checked = false;
+              this.dataset.wasChecked = 'false';
+            } else {
+              selector.querySelectorAll('input[type="radio"]').forEach(function(r) {
+                r.dataset.wasChecked = 'false';
+              });
+              this.dataset.wasChecked = 'true';
+            }
+
+            form.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        });
+
+        radios.forEach(function(radio) {
+          if (radio.checked) radio.dataset.wasChecked = 'true';
+        });
       });
     }
 
     initRadioCategorySelectors();
 
-    /* Re-initialize after AJAX filter re-renders */
-    var observer = new MutationObserver(function(mutations) {
-      mutations.forEach(function(mutation) {
-        if (mutation.type === 'childList' && mutation.target.querySelector('.radio-category-selector')) {
-          initRadioCategorySelectors();
-        }
-      });
+    /* Sync radio state when active facets are updated (e.g. clear filter pill clicked) */
+    var activeFacets = document.querySelector('.active-facets-desktop');
+    if (activeFacets) {
+      new MutationObserver(function() {
+        setTimeout(syncRadioStateFromURL, 100);
+      }).observe(activeFacets, { childList: true, subtree: true });
+    }
+
+    /* Sync on browser back/forward */
+    window.addEventListener('popstate', function() {
+      syncRadioStateFromURL();
     });
 
+    /* Re-initialize after AJAX filter re-renders */
     var facetsContainer = document.querySelector('.facets-container');
     if (facetsContainer) {
-      observer.observe(facetsContainer, { childList: true, subtree: true });
+      new MutationObserver(function() {
+        initRadioCategorySelectors();
+      }).observe(facetsContainer, { childList: true, subtree: true });
     }
   })();
 </script>

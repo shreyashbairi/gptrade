@@ -306,12 +306,21 @@ html {
    Radio category selector + inline price filter
    ============================================ */
 
-/* Filter bar layout */
+/* Vertical-align the wrapper, sorting, and product count in the grid */
 .facets__wrapper--custom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   width: 100%;
+  align-self: center;
+}
+
+/* Override the default grid align for custom filter collections */
+.facets__form:has(.facets__wrapper--custom) .sorting {
+  align-self: center;
+}
+
+.facets__form:has(.facets__wrapper--custom) .product-count {
+  align-self: center;
 }
 
 .custom-filter-bar {
@@ -340,10 +349,12 @@ html {
   gap: 0.5rem;
 }
 
-.custom-filter-bar__categories {
-  flex: 1;
+/* Categories row — spans full grid width below price/sort row */
+.custom-filter-bar__categories--fullwidth {
+  grid-column: 1 / -1;
   display: flex;
   justify-content: center;
+  margin-top: 0.5rem;
 }
 
 /* Radio Category Selector */
@@ -366,15 +377,18 @@ html {
 
 .radio-category-selector label {
   width: 100%;
-  padding: 10px 8px;
+  padding: 0.8rem 1rem;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  font-size: 13px;
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  font-size: 1.3rem;
+  letter-spacing: 0.04rem;
+  line-height: calc(1 + 0.5 / var(--font-body-scale));
   transition: color 0.2s ease;
   white-space: nowrap;
   text-align: center;
@@ -401,7 +415,7 @@ html {
   display: inline-block;
 }
 
-/* 3-option positioning */
+/* Dynamic positioning via nth-child */
 .radio-category-selector label:nth-child(1):has(input:checked) ~ .selection {
   transform: translateX(calc(var(--container_width) * 0 / var(--radio-count, 3)));
 }
@@ -420,10 +434,6 @@ html {
     flex-direction: column;
     align-items: stretch;
     gap: 1rem;
-  }
-
-  .custom-filter-bar__categories {
-    justify-content: flex-start;
   }
 
   .radio-category-selector {
@@ -450,7 +460,7 @@ html {
 
 @media screen and (max-width: 749px) {
   .radio-category-selector label {
-    font-size: 12px;
-    padding: 8px 6px;
+    font-size: 1.2rem;
+    padding: 0.6rem 0.8rem;
   }
 }

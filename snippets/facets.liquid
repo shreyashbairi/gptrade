@@ -75,14 +75,6 @@
                     </div>
                   {%- endif -%}
                 {%- endfor -%}
-
-                {%- for filter in results.filters -%}
-                  {%- if filter.type == 'list' and filter.label == 'Category' or filter.label == 'Product type' -%}
-                    <div class="custom-filter-bar__categories">
-                      {% render 'facets-radio-categories', filter: filter, form_id: 'FacetFiltersForm' %}
-                    </div>
-                  {%- endif -%}
-                {%- endfor -%}
               </div>
             {%- endif -%}
             {% comment %} Pills are right below the title for filter type vertical {% endcomment %}
@@ -369,6 +361,17 @@
             {%- endfor -%}
             {%- endunless -%}
           </div>
+
+          {%- if use_custom_filters and filter_type == 'horizontal' -%}
+            {%- for filter in results.filters -%}
+              {%- if filter.type == 'list' and filter.label == 'Category' or filter.label == 'Product type' -%}
+                <div class="custom-filter-bar__categories custom-filter-bar__categories--fullwidth">
+                  {% render 'facets-radio-categories', filter: filter, form_id: 'FacetFiltersForm' %}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
           {% comment %} Pills after filtes on filter type horizontal {% endcomment %}
           {%- if filter_type == 'horizontal' -%}
             <div class="active-facets active-facets-desktop">
