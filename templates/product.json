@@ -49,6 +49,15 @@
           "type": "description",
           "settings": {}
         },
+        "collapsible_tab_V9Driq": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "check_mark",
+            "content": "<p>Give your indoor plants the complete nutrition they crave with this expertly balanced liquid fertilizer. Formulated to deliver fast-acting results, it provides immediate nutrient absorption through plant roots—far more efficient than slow-release granular options. Every application supplies essential macronutrients plus vital microelements like Iron, Magnesium, and Zinc, fueling lush foliage and vibrant blooms across all plant types. The concentrated formula works harder so your plants thrive faster, whether you're reviving struggling specimens or maintaining thriving collections. Odorless and non-staining, it fits perfectly into any home or workspace. Experience noticeably healthier growth, stronger root systems, and year-round vitality with a gentler alternative to harsh chemical fertilizers.</p>",
+            "page": ""
+          }
+        },
         "collapsible_ingredients": {
           "type": "collapsible_tab",
           "disabled": true,
@@ -92,6 +101,7 @@
         "quantity_selector",
         "buy_buttons",
         "description",
+        "collapsible_tab_V9Driq",
         "collapsible_ingredients",
         "collapsible_howto",
         "collapsible_shipping",
