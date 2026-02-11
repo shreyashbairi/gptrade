@@ -51,6 +51,7 @@
         },
         "collapsible_ingredients": {
           "type": "collapsible_tab",
+          "disabled": true,
           "settings": {
             "heading": "Ingredients & NPK Ratio",
             "icon": "leaf",
