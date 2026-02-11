@@ -41,17 +41,49 @@
         {%- endif -%}
 
         {% if enable_filtering %}
+          {%- liquid
+            assign custom_filter_collections = 'npk-minerals-organic-bio-liquid-sprays,bloom-boosters-green-growth-soil-conditioners,featured-collection' | split: ','
+            assign use_custom_filters = false
+            if collection.handle
+              if custom_filter_collections contains collection.handle
+                assign use_custom_filters = true
+              endif
+            endif
+          -%}
           {% comment %} Heading is the first tabbable element on filter type horizontal {% endcomment %}
           <div
             id="FacetsWrapperDesktop"
             {% if filter_type == 'horizontal' %}
-              class="facets__wrapper"
+              class="facets__wrapper{% if use_custom_filters %} facets__wrapper--custom{% endif %}"
             {% endif %}
           >
-            {%- if filter_type == 'horizontal' and results.filters != empty -%}
+            {%- if filter_type == 'horizontal' and results.filters != empty and use_custom_filters == false -%}
               <h2 class="facets__heading caption-large text-body" id="verticalTitle" tabindex="-1">
                 {{ 'products.facets.filter_by_label' | t }}
               </h2>
+            {%- endif -%}
+
+            {%- if use_custom_filters and filter_type == 'horizontal' -%}
+              <div class="custom-filter-bar">
+                {%- for filter in results.filters -%}
+                  {%- if filter.type == 'price_range' -%}
+                    <div class="custom-filter-bar__price">
+                      <span class="custom-filter-bar__label caption-large text-body">{{ filter.label | escape }}</span>
+                      <price-range class="facets__price">
+                        {% render 'price-facet', filter: filter, id_prefix: 'Filter-', filter_type: filter_type %}
+                      </price-range>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+
+                {%- for filter in results.filters -%}
+                  {%- if filter.type == 'list' and filter.label == 'Category' or filter.label == 'Product type' -%}
+                    <div class="custom-filter-bar__categories">
+                      {% render 'facets-radio-categories', filter: filter, form_id: 'FacetFiltersForm' %}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
             {%- endif -%}
             {% comment %} Pills are right below the title for filter type vertical {% endcomment %}
             {%- if filter_type == 'vertical' -%}
@@ -109,6 +141,7 @@
 
             <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
+            {%- unless use_custom_filters -%}
             {%- for filter in results.filters -%}
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
@@ -334,6 +367,7 @@
                   </details>
               {% endcase %}
             {%- endfor -%}
+            {%- endunless -%}
           </div>
           {% comment %} Pills after filtes on filter type horizontal {% endcomment %}
           {%- if filter_type == 'horizontal' -%}

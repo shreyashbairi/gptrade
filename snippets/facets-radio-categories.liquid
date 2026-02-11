@@ -1,0 +1,68 @@
+{% comment %}
+  Renders a category filter as a radio-input segmented control.
+
+  Accepts:
+  - filter: {Object} A Shopify filter object (boolean/list type)
+  - form_id: {String} The ID of the parent form
+
+  Usage:
+  {% render 'facets-radio-categories', filter: filter, form_id: 'FacetFiltersForm' %}
+{% endcomment %}
+
+<div class="radio-category-selector" data-filter-param="{{ filter.param_name | escape }}" style="--radio-count: {{ filter.values.size }}">
+  {%- for value in filter.values -%}
+    <label for="RadioFilter-{{ filter.param_name | escape }}-{{ forloop.index }}">
+      <input
+        type="radio"
+        name="{{ value.param_name }}"
+        value="{{ value.value }}"
+        id="RadioFilter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+        form="{{ form_id }}"
+        {% if value.active %}checked{% endif %}
+      >
+      <span>{{ value.label | escape }}</span>
+    </label>
+  {%- endfor -%}
+  <span class="selection"></span>
+</div>
+
+<script>
+  (function() {
+    function initRadioCategorySelectors() {
+      document.querySelectorAll('.radio-category-selector input[type="radio"]').forEach(function(radio) {
+        radio.addEventListener('click', function(e) {
+          if (this.dataset.wasChecked === 'true') {
+            this.checked = false;
+            this.dataset.wasChecked = 'false';
+            this.dispatchEvent(new Event('input', { bubbles: true }));
+          } else {
+            document.querySelectorAll('input[name="' + this.name + '"]').forEach(function(r) {
+              r.dataset.wasChecked = 'false';
+            });
+            this.dataset.wasChecked = 'true';
+          }
+        });
+      });
+
+      document.querySelectorAll('.radio-category-selector input[type="radio"]:checked').forEach(function(radio) {
+        radio.dataset.wasChecked = 'true';
+      });
+    }
+
+    initRadioCategorySelectors();
+
+    /* Re-initialize after AJAX filter re-renders */
+    var observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'childList' && mutation.target.querySelector('.radio-category-selector')) {
+          initRadioCategorySelectors();
+        }
+      });
+    });
+
+    var facetsContainer = document.querySelector('.facets-container');
+    if (facetsContainer) {
+      observer.observe(facetsContainer, { childList: true, subtree: true });
+    }
+  })();
+</script>

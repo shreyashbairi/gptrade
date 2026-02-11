@@ -61,6 +61,58 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "menu-home": {
+          "type": "menu_link",
+          "settings": {
+            "title": "Home",
+            "url": "/"
+          }
+        },
+        "menu-shop-fertilizers": {
+          "type": "menu_link",
+          "settings": {
+            "title": "Shop Fertilizers",
+            "url": "/pages/shop-fertilizers"
+          }
+        },
+        "menu-featured-collection": {
+          "type": "menu_link",
+          "settings": {
+            "title": "Featured Collection",
+            "url": "/collections/featured-collection"
+          }
+        },
+        "menu-planting-care": {
+          "type": "menu_link",
+          "settings": {
+            "title": "Planting & Care Essentials",
+            "url": "/collections/planting-care-essentials"
+          }
+        },
+        "menu-blog": {
+          "type": "menu_link",
+          "settings": {
+            "title": "Gardening Blog",
+            "url": "/blogs/gardening-guide"
+          }
+        },
+        "menu-contact": {
+          "type": "menu_link",
+          "settings": {
+            "title": "Contact",
+            "url": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "menu-home",
+        "menu-shop-fertilizers",
+        "menu-featured-collection",
+        "menu-planting-care",
+        "menu-blog",
+        "menu-contact"
+      ],
       "settings": {
         "logo_position": "middle-left",
         "mobile_logo_position": "center",

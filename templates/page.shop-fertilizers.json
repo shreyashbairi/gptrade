@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 0
+      }
+    },
+    "showcase_1": {
+      "type": "collection-showcase",
+      "settings": {
+        "collection": "npk-minerals-organic-bio-liquid-sprays",
+        "show_description": true,
+        "heading_size": "h1",
+        "color_scheme": "scheme-forest-terracotta",
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "slider_1": {
+      "type": "voyage-slider",
+      "settings": {
+        "collection": "npk-minerals-organic-bio-liquid-sprays",
+        "products_to_show": 8,
+        "title": "",
+        "heading_size": "h2",
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "color_scheme": "scheme-forest-terracotta",
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "showcase_2": {
+      "type": "collection-showcase",
+      "settings": {
+        "collection": "bloom-boosters-green-growth-soil-conditioners",
+        "show_description": true,
+        "heading_size": "h1",
+        "color_scheme": "scheme-forest-terracotta",
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "slider_2": {
+      "type": "voyage-slider",
+      "settings": {
+        "collection": "bloom-boosters-green-growth-soil-conditioners",
+        "products_to_show": 8,
+        "title": "",
+        "heading_size": "h2",
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "color_scheme": "scheme-forest-terracotta",
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "showcase_1",
+    "slider_1",
+    "showcase_2",
+    "slider_2"
+  ]
+}

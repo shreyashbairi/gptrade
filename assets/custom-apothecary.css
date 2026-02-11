@@ -300,3 +300,157 @@ html {
   height: auto;
   object-fit: contain;
 }
+
+/* ============================================
+   CUSTOM COLLECTION FILTER BAR
+   Radio category selector + inline price filter
+   ============================================ */
+
+/* Filter bar layout */
+.facets__wrapper--custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.custom-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.custom-filter-bar__price {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.custom-filter-bar__label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.custom-filter-bar__price .facets__price {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.custom-filter-bar__categories {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Radio Category Selector */
+.radio-category-selector {
+  --container_width: 450px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #1A1A2E;
+  width: var(--container_width);
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 46, 0.15);
+}
+
+.radio-category-selector input[type="radio"] {
+  display: none;
+}
+
+.radio-category-selector label {
+  width: 100%;
+  padding: 10px 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  font-size: 13px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.radio-category-selector .selection {
+  display: none;
+  position: absolute;
+  height: 100%;
+  width: calc(var(--container_width) / var(--radio-count, 3));
+  z-index: 0;
+  left: 0;
+  top: 0;
+  transition: transform 0.2s ease;
+  border-radius: 10px;
+}
+
+.radio-category-selector label:has(input:checked) {
+  color: #fff;
+}
+
+.radio-category-selector label:has(input:checked) ~ .selection {
+  background-color: #3A6B35;
+  display: inline-block;
+}
+
+/* 3-option positioning */
+.radio-category-selector label:nth-child(1):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 0 / var(--radio-count, 3)));
+}
+
+.radio-category-selector label:nth-child(2):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 1 / var(--radio-count, 3)));
+}
+
+.radio-category-selector label:nth-child(3):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 2 / var(--radio-count, 3)));
+}
+
+/* Responsive */
+@media screen and (max-width: 989px) {
+  .custom-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .custom-filter-bar__categories {
+    justify-content: flex-start;
+  }
+
+  .radio-category-selector {
+    --container_width: 100%;
+    width: 100%;
+  }
+
+  .radio-category-selector .selection {
+    width: calc(100% / var(--radio-count, 3));
+  }
+
+  .radio-category-selector label:nth-child(1):has(input:checked) ~ .selection {
+    transform: translateX(0);
+  }
+
+  .radio-category-selector label:nth-child(2):has(input:checked) ~ .selection {
+    transform: translateX(100%);
+  }
+
+  .radio-category-selector label:nth-child(3):has(input:checked) ~ .selection {
+    transform: translateX(200%);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .radio-category-selector label {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}
