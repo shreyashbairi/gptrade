@@ -12,7 +12,10 @@
     "main": {
       "type": "main-page",
       "disabled": true,
-      "custom_css": [],
+      "custom_css": [
+        ".page-width--narrow { padding-left: 5rem; padding-right: 5rem; }",
+        "@media screen and (max-width: 749px) { .page-width--narrow { padding-left: 1.5rem; padding-right: 1.5rem; } }"
+      ],
       "settings": {
         "padding_top": 0,
         "padding_bottom": 0
