@@ -34,6 +34,33 @@ body {
   border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
 }
 
+/* Full-width header with centered navigation */
+@media screen and (min-width: 990px) {
+  .header.page-width:not(.drawer-menu) {
+    max-width: 100%;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .header--middle-left:not(.drawer-menu) {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .header--middle-left .header__inline-menu {
+    justify-self: center;
+    margin-left: 0;
+  }
+
+  .header--middle-left .header__inline-menu .list-menu--inline {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .header--middle-left .header__inline-menu .header__menu-item {
+    padding: 1.2rem 1.8rem;
+  }
+}
+
 .header__heading-link {
   letter-spacing: 0.04em;
 }
