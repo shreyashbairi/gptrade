@@ -30,7 +30,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "Shop Best Sellers",
-            "button_link_1": "shopify://collections/gcc-favorites",
+            "button_link_1": "shopify://collections/featured-collection",
             "button_style_secondary_1": false,
             "button_label_2": "Learn the Science",
             "button_link_2": "shopify://blogs/gardening-guide",
