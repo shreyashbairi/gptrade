@@ -275,6 +275,19 @@
     prevBtn.addEventListener('click', function() { changeSlide(-1); });
     nextBtn.addEventListener('click', function() { changeSlide(1); });
 
+    /* Click on side slides to bring them to center */
+    slides.forEach(function(slide) {
+      slide.addEventListener('click', function(e) {
+        if (slide.hasAttribute('data-previous')) {
+          e.preventDefault();
+          changeSlide(-1);
+        } else if (slide.hasAttribute('data-next')) {
+          e.preventDefault();
+          changeSlide(1);
+        }
+      });
+    });
+
     /* Keyboard navigation */
     container.setAttribute('tabindex', '0');
     container.addEventListener('keydown', function(e) {
