@@ -35,7 +35,7 @@ body {
 }
 
 /* Full-width header with centered navigation */
-@media screen and (min-width: 990px) {
+@media screen and (min-width: 900px) {
   .header.page-width:not(.drawer-menu) {
     max-width: 100%;
     padding-left: 3rem;
