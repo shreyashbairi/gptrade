@@ -64,6 +64,10 @@
       "settings": {
         "logo_position": "middle-left",
         "mobile_logo_position": "center",
+        "logo_padding_top": 0,
+        "logo_padding_bottom": 0,
+        "header_padding_top": 0,
+        "header_padding_bottom": 0,
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "reduce-logo-size",
