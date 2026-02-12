@@ -284,12 +284,14 @@ html {
 /* ============================================
    FOOTER SOCIAL ICONS — LARGER
    ============================================ */
-.footer .list-social__item .icon {
-  height: 3.2rem;
-  width: 3.2rem;
+.footer .list-social__item .icon,
+.footer__list-social .list-social__item .icon {
+  height: 4.4rem !important;
+  width: 4.4rem !important;
 }
 
-.footer .list-social__link {
+.footer .list-social__link,
+.footer__list-social .list-social__link {
   padding: 1.2rem;
 }
 

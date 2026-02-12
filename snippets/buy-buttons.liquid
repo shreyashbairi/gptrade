@@ -98,10 +98,10 @@
               href="{{ product.metafields.custom.amazon_link }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="product-form__submit button button--full-width button--secondary"
-              style="text-decoration: none; display: inline-flex; justify-content: center; align-items: center; font-weight: strong; background-color: #ff9900; color: #000000; border: none;"
+              class="product-form__submit button button--full-width button--primary"
+              style="text-decoration: none; display: inline-flex; justify-content: center; align-items: center;"
             >
-              <span>Buy it on Amazon</span>
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem;">Buy it on <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; vertical-align: -2px;"></span>
             </a>
           {%- endif -%}
           {%- if show_dynamic_checkout -%}
