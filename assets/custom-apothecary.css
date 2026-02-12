@@ -290,6 +290,12 @@ html {
   width: 4.4rem !important;
 }
 
+.footer .list-social__link .svg-wrapper,
+.footer__list-social .list-social__link .svg-wrapper {
+  width: 4.4rem !important;
+  height: 4.4rem !important;
+}
+
 .footer .list-social__link,
 .footer__list-social .list-social__link {
   padding: 1.2rem;
