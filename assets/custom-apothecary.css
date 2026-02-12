@@ -63,6 +63,13 @@ body {
 
 .header__heading-link {
   letter-spacing: 0.04em;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.header--middle-left .header__heading-link,
+.header--top-left .header__heading-link {
+  margin-left: 0 !important;
 }
 
 /* ---------- Hero Banner ---------- */
