@@ -493,6 +493,41 @@ html {
 }
 
 /* ============================================
+   HERO BANNER — CENTER 3 BUTTONS
+   ============================================ */
+.banner__buttons {
+  justify-content: center;
+  max-width: 70rem;
+}
+
+.banner__buttons--multiple > * {
+  min-width: auto !important;
+  flex-grow: 0 !important;
+}
+
+.banner .button--primary {
+  color: #fff !important;
+}
+
+.banner__button-catalog,
+.banner__button-catalog:hover {
+  --alpha-button-background: 1;
+  background-color: #3E7039 !important;
+  border: none !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.banner__button-catalog::after,
+.banner__button-catalog:hover::after {
+  box-shadow: none !important;
+}
+
+.banner__button-catalog:hover {
+  background-color: #346331 !important;
+}
+
+/* ============================================
    BLOG COLLAPSIBLE HEADINGS
    ============================================ */
 .blog-collapsible__heading {

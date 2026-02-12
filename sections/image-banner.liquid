@@ -159,6 +159,16 @@
                   {{- block.settings.button_label_2 | escape -}}
                 </a>
               {%- endif -%}
+              <a
+                {% if block.settings.button_link_3 == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ block.settings.button_link_3 }}"
+                {% endif %}
+                class="button button--primary banner__button-catalog"
+              >
+                Shop Full Catalog
+              </a>
             </div>
         {%- endcase -%}
       {%- endfor -%}
@@ -483,6 +493,15 @@
           "id": "button_style_secondary_2",
           "default": false,
           "label": "t:sections.image-banner.blocks.buttons.settings.button_style_secondary_2.label"
+        },
+        {
+          "type": "header",
+          "content": "Button 3"
+        },
+        {
+          "type": "url",
+          "id": "button_link_3",
+          "label": "Button 3 link"
         }
       ]
     }
