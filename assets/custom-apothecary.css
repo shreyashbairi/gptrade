@@ -491,3 +491,50 @@ html {
     padding: 0.6rem 0.8rem;
   }
 }
+
+/* ============================================
+   BLOG COLLAPSIBLE HEADINGS
+   ============================================ */
+.blog-collapsible__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+  user-select: none;
+  gap: 1rem;
+}
+
+.blog-collapsible__heading:hover {
+  opacity: 0.8;
+}
+
+.blog-collapsible__heading h3 {
+  margin: 0;
+}
+
+.blog-collapsible__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.blog-collapsible__heading[aria-expanded="true"] .blog-collapsible__icon {
+  transform: rotate(180deg);
+}
+
+.blog-collapsible__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.blog-collapsible__content[aria-hidden="false"] {
+  max-height: 3000px;
+}
+
+.blog-collapsible__content > *:first-child {
+  margin-top: 1rem;
+}

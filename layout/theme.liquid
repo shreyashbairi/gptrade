@@ -373,5 +373,77 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    {%- if request.page_type == 'blog' or template.name == 'blog' -%}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var container = document.querySelector('.rich-text__text');
+          if (!container) return;
+
+          var children = Array.from(container.childNodes);
+          var sections = [];
+          var currentHeading = null;
+          var currentContent = [];
+
+          children.forEach(function (node) {
+            var isH3 = (node.nodeType === 1 && node.tagName === 'H3');
+            if (isH3) {
+              if (currentHeading) {
+                sections.push({ heading: currentHeading, content: currentContent });
+              }
+              currentHeading = node;
+              currentContent = [];
+            } else {
+              if (currentHeading) {
+                currentContent.push(node);
+              }
+            }
+          });
+
+          if (currentHeading) {
+            sections.push({ heading: currentHeading, content: currentContent });
+          }
+
+          if (sections.length === 0) return;
+
+          sections.forEach(function (section) {
+            var wrapper = document.createElement('div');
+            wrapper.className = 'blog-collapsible';
+
+            var toggle = document.createElement('div');
+            toggle.className = 'blog-collapsible__heading';
+            toggle.setAttribute('role', 'button');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('tabindex', '0');
+            toggle.appendChild(section.heading);
+            toggle.innerHTML += '<svg class="blog-collapsible__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+
+            var content = document.createElement('div');
+            content.className = 'blog-collapsible__content';
+            content.setAttribute('aria-hidden', 'true');
+            section.content.forEach(function (node) {
+              content.appendChild(node);
+            });
+
+            toggle.addEventListener('click', function () {
+              var expanded = toggle.getAttribute('aria-expanded') === 'true';
+              toggle.setAttribute('aria-expanded', String(!expanded));
+              content.setAttribute('aria-hidden', String(expanded));
+            });
+
+            toggle.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle.click();
+              }
+            });
+
+            wrapper.appendChild(toggle);
+            wrapper.appendChild(content);
+            container.appendChild(wrapper);
+          });
+        });
+      </script>
+    {%- endif -%}
   </body>
 </html>
