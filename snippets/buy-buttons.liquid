@@ -93,6 +93,17 @@
             </span>
             {%- render 'loading-spinner' -%}
           </button>
+          {%- if product.metafields.custom.amazon_link != blank -%}
+            <a
+              href="{{ product.metafields.custom.amazon_link }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="product-form__submit button button--full-width button--secondary"
+              style="text-decoration: none; display: inline-flex; justify-content: center; align-items: center; font-weight: strong;"
+            >
+              <span>Buy it on Amazon</span>
+            </a>
+          {%- endif -%}
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
           {%- endif -%}
