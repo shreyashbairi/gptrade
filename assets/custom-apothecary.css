@@ -581,3 +581,65 @@ html {
 .blog-collapsible__content > *:first-child {
   margin-top: 1rem;
 }
+
+/* ============================================
+   SCROLL NAVIGATION BUTTONS
+   ============================================ */
+.scroll-nav {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 9999;
+}
+
+.scroll-nav__btn {
+  padding: 0.8rem 1.4rem;
+  border-radius: 50px;
+  border: 1px solid rgba(var(--color-foreground), 0.15);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.scroll-nav__label {
+  line-height: 1;
+}
+
+.scroll-nav__btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-nav__btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+@media screen and (max-width: 749px) {
+  .scroll-nav {
+    bottom: 1.2rem;
+    right: 1.2rem;
+  }
+
+  .scroll-nav__btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+  }
+}

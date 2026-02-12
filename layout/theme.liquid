@@ -316,6 +316,18 @@
 
     {% sections 'footer-group' %}
 
+    <!-- Scroll navigation buttons -->
+    <div class="scroll-nav" id="scrollNav">
+      <button class="scroll-nav__btn scroll-nav__btn--top" id="scrollToTop" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        <span class="scroll-nav__label">Back to top</span>
+      </button>
+      <button class="scroll-nav__btn scroll-nav__btn--bottom" id="scrollToBottom" aria-label="Scroll to bottom">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <span class="scroll-nav__label">Scroll to bottom</span>
+      </button>
+    </div>
+
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
       <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
@@ -445,5 +457,45 @@
         });
       </script>
     {%- endif -%}
+
+    <script>
+      (function() {
+        var topBtn = document.getElementById('scrollToTop');
+        var bottomBtn = document.getElementById('scrollToBottom');
+        if (!topBtn || !bottomBtn) return;
+
+        var scrollThreshold = 300;
+
+        function update() {
+          var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+          var docHeight = document.documentElement.scrollHeight;
+          var winHeight = window.innerHeight;
+          var atBottom = scrollY + winHeight >= docHeight - 100;
+
+          if (scrollY > scrollThreshold) {
+            topBtn.classList.add('is-visible');
+          } else {
+            topBtn.classList.remove('is-visible');
+          }
+
+          if (!atBottom) {
+            bottomBtn.classList.add('is-visible');
+          } else {
+            bottomBtn.classList.remove('is-visible');
+          }
+        }
+
+        topBtn.addEventListener('click', function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        bottomBtn.addEventListener('click', function() {
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+      })();
+    </script>
   </body>
 </html>
