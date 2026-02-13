@@ -35,7 +35,7 @@
     "slider_1": {
       "type": "voyage-slider",
       "settings": {
-        "collection": "all-fertilizers",
+        "collection": "npk-minerals-organic-bio-liquid-sprays",
         "products_to_show": 8,
         "title": "",
         "heading_size": "h2",
