@@ -66,7 +66,9 @@
             "heading": "How to Use",
             "icon": "ruler",
             "use_product_description": false,
-            "content": "<p>Refer to the dosage instructions on the product packaging. Our concentrated formulas require less product for better results.a</p>",
+            "use_product_metafield": true,
+            "metafield_key": "how_to_use",
+            "content": "",
             "page": ""
           }
         },
