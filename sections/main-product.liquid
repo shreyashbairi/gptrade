@@ -224,6 +224,8 @@
                     <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
                       {%- if block.settings.use_product_description -%}
                         {{ product.description }}
+                      {%- elsif block.settings.use_product_metafield and product.metafields.custom[block.settings.metafield_key] != blank -%}
+                        {{ product.metafields.custom[block.settings.metafield_key] | metafield_tag }}
                       {%- else -%}
                         {{ block.settings.content }}
                         {{ block.settings.page.content }}
@@ -1162,6 +1164,19 @@
           "default": false,
           "label": "Use product description",
           "info": "When enabled, displays each product's unique description instead of the static content below."
+        },
+        {
+          "type": "checkbox",
+          "id": "use_product_metafield",
+          "default": false,
+          "label": "Use product metafield",
+          "info": "Pull content from a custom product metafield (per-product). Falls back to static content below if the metafield is empty."
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Metafield key",
+          "info": "The key under the 'custom' namespace (e.g. 'how_to_use'). The metafield type should be 'Rich text' or 'Multi-line text'."
         },
         {
           "type": "richtext",
