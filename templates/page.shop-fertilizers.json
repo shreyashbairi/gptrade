@@ -13,8 +13,8 @@
       "type": "main-page",
       "disabled": true,
       "custom_css": [
-        ".page-width--narrow { padding-left: 5rem; padding-right: 5rem; }",
-        "@media screen and (max-width: 749px) { .page-width--narrow { padding-left: 1.5rem; padding-right: 1.5rem; } }"
+        ".page-width--narrow {padding-left: 5rem; padding-right: 5rem;}",
+        "@media screen and (max-width: 749px) {.page-width--narrow {padding-left: 1.5rem; padding-right: 1.5rem; }}"
       ],
       "settings": {
         "padding_top": 0,
@@ -35,32 +35,7 @@
     "slider_1": {
       "type": "voyage-slider",
       "settings": {
-        "collection": "npk-minerals-organic-bio-liquid-sprays",
-        "products_to_show": 8,
-        "title": "",
-        "heading_size": "h2",
-        "show_view_all": true,
-        "view_all_style": "outline",
-        "color_scheme": "scheme-forest-terracotta",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "showcase_2": {
-      "type": "collection-showcase",
-      "settings": {
-        "collection": "bloom-boosters-green-growth-soil-conditioners",
-        "show_description": true,
-        "heading_size": "h1",
-        "color_scheme": "scheme-forest-terracotta",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "slider_2": {
-      "type": "voyage-slider",
-      "settings": {
-        "collection": "bloom-boosters-green-growth-soil-conditioners",
+        "collection": "all-fertilizers",
         "products_to_show": 8,
         "title": "",
         "heading_size": "h2",
@@ -75,8 +50,6 @@
   "order": [
     "main",
     "showcase_1",
-    "slider_1",
-    "showcase_2",
-    "slider_2"
+    "slider_1"
   ]
 }
