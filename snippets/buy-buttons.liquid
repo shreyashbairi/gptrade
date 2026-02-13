@@ -98,8 +98,18 @@
             <span class="bundle-help-tooltip">
               1. You get 5% discount just for ordering from the website!<br>
               2. You get an additional 5% discount for Registering and logging in so do it now!
+              Discounts are applied at checkout.
             </span>
           </span>
+          {%- if product.metafields.custom.bundle_link.value != blank -%}
+            <a
+              href="{{ product.metafields.custom.bundle_link.value.url }}"
+              class="product-form__submit button button--full-width button--secondary"
+              style="text-decoration: none;"
+            >
+              <span>Buy as 3x bundle- 30% Off!</span>
+            </a>
+          {%- endif -%}
           {%- if product.metafields.custom.amazon_link != blank -%}
             <a
               href="{{ product.metafields.custom.amazon_link }}"
@@ -109,15 +119,6 @@
               style="text-decoration: none;"
             >
               <span style="display: inline-flex; align-items: center; gap: 0.5rem;">Buy it on <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);"></span>
-            </a>
-          {%- endif -%}
-          {%- if product.metafields.custom.bundle_link.value != blank -%}
-            <a
-              href="{{ product.metafields.custom.bundle_link.value.url }}"
-              class="product-form__submit button button--full-width button--secondary"
-              style="text-decoration: none;"
-            >
-              <span>Buy as 3x bundle- 30% Off!</span>
             </a>
           {%- endif -%}
           {%- if show_dynamic_checkout -%}
