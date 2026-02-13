@@ -5,7 +5,7 @@
 </div>
 
 <script>
-  (function() {
+  document.addEventListener('DOMContentLoaded', function() {
     const FREE_SHIPPING_THRESHOLD = 9900; // Dhs 99.00 in cents
     const bar = document.getElementById('free-shipping-product-bar');
     const msg = document.getElementById('free-shipping-product-msg');
@@ -15,48 +15,40 @@
       return 'Dhs. ' + (cents / 100).toFixed(2);
     }
 
-    function updateBar(cartTotal, itemCount) {
-      if (itemCount === 0) {
-        bar.style.display = 'none';
-        return;
-      }
+    function fetchAndUpdateBar() {
+      fetch('/cart.js')
+        .then(function(r) { return r.json(); })
+        .then(function(cart) {
+          if (cart.item_count === 0) {
+            bar.style.display = 'none';
+            return;
+          }
 
-      bar.style.display = 'block';
-      const remaining = FREE_SHIPPING_THRESHOLD - cartTotal;
-      const pct = Math.min(Math.round((cartTotal / FREE_SHIPPING_THRESHOLD) * 100), 100);
+          bar.style.display = 'block';
+          const remaining = FREE_SHIPPING_THRESHOLD - cart.total_price;
+          const pct = Math.min(Math.round((cart.total_price / FREE_SHIPPING_THRESHOLD) * 100), 100);
 
-      if (remaining <= 0) {
-        msg.textContent = "You've unlocked free shipping!";
-        msg.style.fontWeight = '600';
-        msg.style.color = '#3A6B35';
-      } else {
-        msg.textContent = "You're " + formatMoney(remaining) + ' away from free shipping!';
-        msg.style.fontWeight = '500';
-        msg.style.color = 'var(--color-foreground)';
-      }
+          if (remaining <= 0) {
+            msg.textContent = "You've unlocked free shipping!";
+            msg.style.fontWeight = '600';
+            msg.style.color = '#3A6B35';
+          } else {
+            msg.textContent = "You're " + formatMoney(remaining) + ' away from free shipping!';
+            msg.style.fontWeight = '500';
+            msg.style.color = 'var(--color-foreground)';
+          }
 
-      progress.style.background = 'linear-gradient(to right, #3A6B35 ' + pct + '%, #e0e0e0 ' + pct + '%)';
+          progress.style.background = 'linear-gradient(to right, #3A6B35 ' + pct + '%, #e0e0e0 ' + pct + '%)';
+        })
+        .catch(function() {});
     }
 
-    // Initial load: fetch cart data
-    fetch('/cart.js')
-      .then(function(r) { return r.json(); })
-      .then(function(cart) {
-        updateBar(cart.total_price, cart.item_count);
-      })
-      .catch(function() {});
+    // Initial load
+    fetchAndUpdateBar();
 
     // Listen for cart updates (add to cart, quantity changes)
-    if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
-      subscribe(PUB_SUB_EVENTS.cartUpdate, function(event) {
-        // Re-fetch cart to get updated totals
-        fetch('/cart.js')
-          .then(function(r) { return r.json(); })
-          .then(function(cart) {
-            updateBar(cart.total_price, cart.item_count);
-          })
-          .catch(function() {});
-      });
-    }
-  })();
+    subscribe(PUB_SUB_EVENTS.cartUpdate, function() {
+      fetchAndUpdateBar();
+    });
+  });
 </script>
