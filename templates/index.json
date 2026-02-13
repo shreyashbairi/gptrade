@@ -135,6 +135,22 @@
         "padding_bottom": 0
       }
     },
+    "marketplace_buttons": {
+      "type": "marketplace-buttons",
+      "settings": {
+        "heading": "Also available on",
+        "heading_size": "h2",
+        "amazon_image": "shopify://shop_images/Amazon__company_-Logo.wine.png",
+        "amazon_link": "https://www.amazon.ae/s?me=A1LCHS6C4BJR3Q&marketplaceID=A2VIGQ35RCS4UG",
+        "amazon_width": 250,
+        "noon_image": "shopify://shop_images/noon-com-logo-png_seeklogo-467330_3d3e6c64-ba2d-44e0-9b70-2c968cc17774.png",
+        "noon_link": "https://www.noon.com/uae-en/p-291205/?utm_source=c1000088L&utm_medium=cpc&utm_campaign=C1000170266N_ae_en_web_noonbrandedxxexactbroadmatchxxxxsembrandedxx01042025_noon_web_c1000088l_remarketing_sembranded_&gclid=CjwKCAiAqKbMBhBmEiwAZ3UboKwvCDK_Atsh-gyDlITbFbW2N9Fjxrr30JZBa8PpkR0kqfqu1BUhvRoCLvMQAvD_BwE",
+        "noon_width": 250,
+        "color_scheme": "scheme-forest-terracotta",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "how_it_works": {
       "type": "multirow",
       "blocks": {
@@ -189,22 +205,6 @@
         "mobile_content_alignment": "left",
         "section_color_scheme": "scheme-1",
         "row_color_scheme": "scheme-forest-terracotta",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "marketplace_buttons": {
-      "type": "marketplace-buttons",
-      "settings": {
-        "heading": "Also available on",
-        "heading_size": "h2",
-        "amazon_image": "shopify://shop_images/Amazon__company_-Logo.wine.png",
-        "amazon_link": "https://www.amazon.ae/s?me=A1LCHS6C4BJR3Q&marketplaceID=A2VIGQ35RCS4UG",
-        "amazon_width": 250,
-        "noon_image": "shopify://shop_images/noon-com-logo-png_seeklogo-467330_3d3e6c64-ba2d-44e0-9b70-2c968cc17774.png",
-        "noon_link": "https://www.noon.com/uae-en/p-291205/?utm_source=c1000088L&utm_medium=cpc&utm_campaign=C1000170266N_ae_en_web_noonbrandedxxexactbroadmatchxxxxsembrandedxx01042025_noon_web_c1000088l_remarketing_sembranded_&gclid=CjwKCAiAqKbMBhBmEiwAZ3UboKwvCDK_Atsh-gyDlITbFbW2N9Fjxrr30JZBa8PpkR0kqfqu1BUhvRoCLvMQAvD_BwE",
-        "noon_width": 250,
-        "color_scheme": "scheme-forest-terracotta",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -290,8 +290,8 @@
     "image_banner",
     "trust_bar",
     "voyage_slider",
-    "how_it_works",
     "marketplace_buttons",
+    "how_it_works",
     "rich_text_usp",
     "newsletter_section"
   ]
