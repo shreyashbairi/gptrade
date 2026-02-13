@@ -650,3 +650,70 @@ html {
     font-size: 1.1rem;
   }
 }
+
+/* ============================================
+   BUNDLE HELP ICON & TOOLTIP
+   ============================================ */
+.product-form__buttons {
+  position: relative;
+}
+
+.bundle-help-icon {
+  position: absolute;
+  top: 0;
+  right: -3.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background-color: rgba(var(--color-foreground), 0.08);
+  color: rgb(var(--color-foreground));
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.bundle-help-tooltip {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.6rem;
+  width: 28rem;
+  padding: 1.2rem 1.4rem;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: left;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.bundle-help-icon:hover .bundle-help-tooltip {
+  display: block;
+}
+
+@media screen and (max-width: 749px) {
+  .bundle-help-icon {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 0.8rem auto 0;
+  }
+
+  .bundle-help-tooltip {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26rem;
+  }
+}

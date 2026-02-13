@@ -88,11 +88,18 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                Add to cart - upto 10% off!
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}
           </button>
+          <span class="bundle-help-icon" aria-label="Discount info">
+            ?
+            <span class="bundle-help-tooltip">
+              1. You get 5% discount just for ordering from the website!<br>
+              2. You get an additional 5% discount for Registering and logging in so do it now!
+            </span>
+          </span>
           {%- if product.metafields.custom.amazon_link != blank -%}
             <a
               href="{{ product.metafields.custom.amazon_link }}"
