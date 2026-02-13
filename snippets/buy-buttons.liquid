@@ -74,7 +74,7 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            class="product-form__submit button button--full-width button--secondary"
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or product.selected_or_first_available_variant == null
@@ -105,7 +105,7 @@
               href="{{ product.metafields.custom.amazon_link }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+              class="product-form__submit button button--full-width button--secondary"
               style="text-decoration: none;"
             >
               <span style="display: inline-flex; align-items: center; gap: 0.5rem;">Buy it on <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);"></span>
@@ -114,7 +114,7 @@
           {%- if product.metafields.custom.bundle_link.value != blank -%}
             <a
               href="{{ product.metafields.custom.bundle_link.value.url }}"
-              class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+              class="product-form__submit button button--full-width button--secondary"
               style="text-decoration: none;"
             >
               <span>Buy as 3x bundle- 30% Off!</span>
