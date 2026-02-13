@@ -104,6 +104,15 @@
               <span style="display: inline-flex; align-items: center; gap: 0.5rem;">Buy it on <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);"></span>
             </a>
           {%- endif -%}
+          {%- if product.metafields.custom.bundle_link.value != blank -%}
+            <a
+              href="{{ product.metafields.custom.bundle_link.value.url }}"
+              class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+              style="text-decoration: none;"
+            >
+              <span>Buy as 3x bundle- 30% Off!</span>
+            </a>
+          {%- endif -%}
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
           {%- endif -%}
