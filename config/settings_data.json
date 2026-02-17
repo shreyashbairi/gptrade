@@ -143,6 +143,22 @@
       }
     },
     "content_for_index": [],
+    "blocks": {
+      "4942459553383358011": {
+        "type": "shopify://apps/globalex-chatbot/blocks/chat-embed/019c660e-eff4-78f2-8b58-25f7d1952421",
+        "disabled": false,
+        "settings": {
+          "chat_title": "Ask Our Apothecary",
+          "chat_subtitle": "Expert guidance at your service",
+          "welcome_message": "Welcome! I can help you find products, track orders, or answer questions about our botanical formulations. How may I assist you?",
+          "primary_color": "#D4A853",
+          "accent_color": "#3A6B35",
+          "button_label": "Chat with us",
+          "input_placeholder": "Type your question...",
+          "show_quick_actions": true
+        }
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
