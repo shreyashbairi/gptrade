@@ -512,11 +512,12 @@
           <div style="padding: 0.8rem 1.5rem; text-align: center; border-bottom: 1px solid rgba(26,26,46,0.08);">
             {%- if remaining_bar <= 0 -%}
               <p style="margin: 0; font-size: 1.53rem; font-weight: 600; letter-spacing: 0.02em; color: #3A6B35;">
-                You've unlocked free shipping!
+                {{ 'custom.cart.free_shipping_unlocked' | t }}
               </p>
             {%- else -%}
+              {%- assign remaining_bar_formatted = remaining_bar | money -%}
               <p style="margin: 0; font-size: 1.53rem; font-weight: 500; letter-spacing: 0.02em; color: var(--color-foreground);">
-                You're {{ remaining_bar | money }} away from free shipping!
+                {{ 'custom.cart.free_shipping_remaining_html' | t: amount: remaining_bar_formatted }}
               </p>
             {%- endif -%}
                         <span style="display: block; margin-top: 0.6rem; width: 100%; height: 8px; border-radius: 4px; background: linear-gradient(to right, #3A6B35 {{ shipping_progress_pct }}%, #e0e0e0 {{ shipping_progress_pct }}%);"></span>
@@ -525,13 +526,13 @@
           {%- if customer -%}
             <div style="padding: 0.6rem 1.5rem; text-align: center; background: linear-gradient(135deg, rgba(58,107,53,0.08), rgba(212,168,83,0.08)); border-bottom: 1px solid rgba(26,26,46,0.08);">
               <p style="margin: 0; font-size: 1.3rem; font-weight: 600; color: #3A6B35;">
-                &#10003; Your 5% member discount applies at checkout
+                &#10003; {{ 'custom.cart.member_discount_applied' | t }}
               </p>
             </div>
           {%- else -%}
             <div style="padding: 0.6rem 1.5rem; text-align: center; background: linear-gradient(135deg, rgba(212,168,83,0.06), rgba(58,107,53,0.06)); border-bottom: 1px solid rgba(26,26,46,0.08);">
               <p style="margin: 0; font-size: 1.3rem; color: var(--color-foreground);">
-                <a href="/account/register" style="color: #D4A853; font-weight: 600; text-decoration: underline;">Register</a> or <a href="/account/login" style="color: #D4A853; font-weight: 600; text-decoration: underline;">Log in</a> to get <strong>5% off</strong> your order
+                {{ 'custom.cart.register_login_discount_html' | t }}
               </p>
             </div>
           {%- endif -%}
@@ -551,7 +552,7 @@
           </div>
 
           <div class="totals" role="status">
-            <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }} <small style="font-weight: normal; font-size: 0.75em;">(5% Tax incl.)</small></h2>
+            <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }} <small style="font-weight: normal; font-size: 0.75em;">{{ 'custom.cart.tax_included_note' | t }}</small></h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
           </div>
 

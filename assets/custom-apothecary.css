@@ -717,3 +717,97 @@ html {
     width: 26rem;
   }
 }
+
+/* ============================================
+   RTL (Arabic) OVERRIDES
+   ============================================ */
+[dir="rtl"] .header--middle-left .header__inline-menu {
+  margin-left: unset;
+  margin-right: 0;
+}
+
+[dir="rtl"] .header--middle-left .header__heading-link,
+[dir="rtl"] .header--top-left .header__heading-link {
+  margin-left: unset !important;
+  margin-right: 0 !important;
+}
+
+[dir="rtl"] .rich-text__text p {
+  margin-left: unset;
+  margin-right: auto;
+}
+
+/* Scroll nav: flip from right to left */
+[dir="rtl"] .scroll-nav {
+  right: auto;
+  left: 2rem;
+}
+
+@media screen and (max-width: 749px) {
+  [dir="rtl"] .scroll-nav {
+    right: auto;
+    left: 1.2rem;
+  }
+}
+
+/* Bundle help icon: flip positioning */
+[dir="rtl"] .bundle-help-icon {
+  right: auto;
+  left: -3.2rem;
+}
+
+[dir="rtl"] .bundle-help-tooltip {
+  right: auto;
+  left: 0;
+  text-align: right;
+}
+
+@media screen and (max-width: 749px) {
+  [dir="rtl"] .bundle-help-icon {
+    right: auto;
+    left: auto;
+  }
+
+  [dir="rtl"] .bundle-help-tooltip {
+    left: 50%;
+    right: auto;
+  }
+}
+
+/* Radio category selector: flip sliding direction */
+[dir="rtl"] .radio-category-selector .selection {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .radio-category-selector label:nth-child(1):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 0 / var(--radio-count, 3) * -1));
+}
+
+[dir="rtl"] .radio-category-selector label:nth-child(2):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * -1 / var(--radio-count, 3)));
+}
+
+[dir="rtl"] .radio-category-selector label:nth-child(3):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * -2 / var(--radio-count, 3)));
+}
+
+@media screen and (max-width: 989px) {
+  [dir="rtl"] .radio-category-selector label:nth-child(1):has(input:checked) ~ .selection {
+    transform: translateX(0);
+  }
+
+  [dir="rtl"] .radio-category-selector label:nth-child(2):has(input:checked) ~ .selection {
+    transform: translateX(-100%);
+  }
+
+  [dir="rtl"] .radio-category-selector label:nth-child(3):has(input:checked) ~ .selection {
+    transform: translateX(-200%);
+  }
+}
+
+/* Voyage slider price: flip margin */
+[dir="rtl"] .voyage-slider-section .slide-info--text[data-price] {
+  margin-left: unset;
+  margin-right: 0;
+}

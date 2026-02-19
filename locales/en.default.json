@@ -536,5 +536,18 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "custom": {
+    "scroll_nav": {
+      "back_to_top": "Back to top",
+      "scroll_to_bottom": "Scroll to bottom"
+    },
+    "cart": {
+      "free_shipping_unlocked": "You've unlocked free shipping!",
+      "free_shipping_remaining_html": "You're {{ amount }} away from free shipping!",
+      "member_discount_applied": "Your 5% member discount applies at checkout",
+      "register_login_discount_html": "<a href=\"/account/register\" style=\"color: #D4A853; font-weight: 600; text-decoration: underline;\">Register</a> or <a href=\"/account/login\" style=\"color: #D4A853; font-weight: 600; text-decoration: underline;\">Log in</a> to get <strong>5% off</strong> your order",
+      "tax_included_note": "(5% Tax incl.)"
+    }
   }
 }

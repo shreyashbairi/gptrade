@@ -11,8 +11,11 @@
     const msg = document.getElementById('free-shipping-product-msg');
     const progress = document.getElementById('free-shipping-product-progress');
 
+    const freeShippingUnlocked = {{ 'custom.cart.free_shipping_unlocked' | t | json }};
+    const freeShippingRemaining = {{ 'custom.cart.free_shipping_remaining_html' | t: amount: '__AMOUNT__' | json }};
+
     function formatMoney(cents) {
-      return 'Dhs. ' + (cents / 100).toFixed(2);
+      return {{ cart.currency.symbol | json }} + ' ' + (cents / 100).toFixed(2);
     }
 
     function fetchAndUpdateBar() {
@@ -29,11 +32,11 @@
           const pct = Math.min(Math.round((cart.total_price / FREE_SHIPPING_THRESHOLD) * 100), 100);
 
           if (remaining <= 0) {
-            msg.textContent = "You've unlocked free shipping!";
+            msg.textContent = freeShippingUnlocked;
             msg.style.fontWeight = '600';
             msg.style.color = '#3A6B35';
           } else {
-            msg.textContent = "You're " + formatMoney(remaining) + ' away from free shipping!';
+            msg.textContent = freeShippingRemaining.replace('__AMOUNT__', formatMoney(remaining));
             msg.style.fontWeight = '500';
             msg.style.color = 'var(--color-foreground)';
           }
