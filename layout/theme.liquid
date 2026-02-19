@@ -430,19 +430,35 @@
       <script>
         (function() {
           var localePrefix = {{ request.locale.root_url | json }};
+          var shopDomain = window.location.hostname;
 
           function prefixLink(a) {
             var href = a.getAttribute('href');
             if (!href) return;
-            if (href.charAt(0) === '/' && href.indexOf(localePrefix) !== 0) {
+
+            // Handle relative paths: /collections/... -> /ar/collections/...
+            if (href.charAt(0) === '/' && href.indexOf(localePrefix + '/') !== 0 && href !== localePrefix) {
               a.setAttribute('href', localePrefix + href);
+              return;
             }
+
+            // Handle absolute URLs pointing to the same store: https://gptrade.shop/collections/... -> https://gptrade.shop/ar/collections/...
+            try {
+              var url = new URL(href, window.location.origin);
+              if (url.hostname === shopDomain && url.pathname.indexOf(localePrefix + '/') !== 0 && url.pathname !== localePrefix) {
+                url.pathname = localePrefix + url.pathname;
+                a.setAttribute('href', url.href);
+              }
+            } catch(e) {}
           }
 
           function prefixAllLinks(root) {
-            var links = (root || document).querySelectorAll('.rte a[href^="/"], .collection__description a[href^="/"], .collection-hero__description a[href^="/"], .product__description a[href^="/"], .accordion__content a[href^="/"]');
-            for (var i = 0; i < links.length; i++) {
-              prefixLink(links[i]);
+            var containers = (root || document).querySelectorAll('.rte, .collection__description, .collection-hero__description, .product__description, .accordion__content');
+            for (var c = 0; c < containers.length; c++) {
+              var links = containers[c].querySelectorAll('a[href]');
+              for (var i = 0; i < links.length; i++) {
+                prefixLink(links[i]);
+              }
             }
           }
 
