@@ -296,7 +296,8 @@
           "show_previous_month": "عرض الشهر السابق، {{month}} {{year}}"
         },
         "dropzone": {
-          "add_file": "إضافة ملف"
+          "add_file": "إضافة ملف",
+          "invalid_file_type": "نوع الملف غير مدعوم"
         },
         "remove_item": "إزالة %{label}"
       },
@@ -534,7 +535,10 @@
         "modal_notice": "نحن بصدد الاتصال بـ {{paymentMethod}}",
         "remote_checkout_count": "%{الحالي} من %{الإجمالي}",
         "redirecting_page_title": "جارٍ إعادة التوجيه...",
-        "redirecting_title": "جارٍ إعادة التوجيه..."
+        "redirecting_title": "جارٍ إعادة التوجيه...",
+        "redirecting_to_bank": "إعادة التوجيه إلى {{bank}}",
+        "complete_your_purchase_title": "أكمل عملية الشراء",
+        "your_order_has_been_received_title": "شكراً لطلبك"
       },
       "payment_challenge_modal": {
         "instructions": "أكمل عملية الشراء باستخدام رمز {{paymentMethod}} الخاص بك",
@@ -895,7 +899,12 @@
         "resend_gift_cards_by_email": "أعد إرسال البريد الإلكتروني",
         "vat_invoices": {
           "title": "فواتير ضريبة القيمة المضافة"
-        }
+        },
+        "gift_card_resent_confirmation": {
+          "one": "تم إعادة إرسال بطاقة الهدية.",
+          "other": "تم إعادة إرسال بطاقات الهدايا."
+        },
+        "verify_shop_account_confirmation": "تم حفظ تفاصيل الدفع"
       },
       "payment": {
         "gift_card_wrapper": {
@@ -1129,7 +1138,8 @@
         "card_start_label": "تاريخ الإصدار (شهر / سنة)",
         "clear": "واضح",
         "preview_not_available": {
-          "button": "نعم"
+          "button": "نعم",
+          "title": "المعاينة غير متاحة"
         },
         "saved_credit_card_actions": {
           "edit": "يحرر",
@@ -1190,7 +1200,13 @@
           "connect": "انقر لربط حساب Apple Pay الخاص بك"
         },
         "order_covered_by_store_credit_notice": "يتم تغطية طلبك من خلال رصيدك في المتجر.",
-        "same_billing_address_checkbox_label": "استخدم عنوان الشحن كعنوان للفواتير"
+        "same_billing_address_checkbox_label": "استخدم عنوان الشحن كعنوان للفواتير",
+        "update_payment_method": "تحديث طريقة الدفع",
+        "order_covered_by_redeemables_notice": "طلبك مغطى.",
+        "saved_credit_card": "بطاقة الائتمان المحفوظة الخاصة بك",
+        "order_edit_banner_items_returned": {
+          "in_full": "تم إرجاع {{quantity}}"
+        }
       },
       "billing": {
         "billing_address_title": "مشروع قانون ل",
@@ -1389,7 +1405,9 @@
         "region_none": "لا شيء محدد",
         "state_and_territory_label": "الولاية/الإقليم",
         "state_and_territory_placeholder": "الولاية/الإقليم",
-        "phone_rollup_accessibility_label": "خيارات الهاتف"
+        "phone_rollup_accessibility_label": "خيارات الهاتف",
+        "optional_first_name_label": "الاسم الأول (اختياري)",
+        "address2_label": "شقة، جناح، إلخ."
       },
       "delivery_options": {
         "free_total_label": "حر",
@@ -1868,7 +1886,8 @@
         }
       },
       "alternative_payment_method_banner": {
-        "or": "أو"
+        "or": "أو",
+        "or_pay_with_credit_card": "أو ادفع ببطاقة الائتمان"
       },
       "post_purchase": {
         "components": {
@@ -1896,8 +1915,15 @@
           "purchase_order_number_title": "رقم أمر الشراء",
           "shipping_method_title": "طريقة الشحن",
           "payment_method_title": "طريقة الدفع",
-          "no_purchase_order_number": "(بدون رقم أمر شراء)"
-        }
+          "no_purchase_order_number": "(بدون رقم أمر شراء)",
+          "change_billing_address_link_label": "تغيير عنوان الفواتير",
+          "change_company_location_link_label": "تغيير موقع الشركة",
+          "change_shipping_address_link_label": "تغيير عنوان الشحن",
+          "change_shipping_method_link_label": "تغيير طريقة الشحن",
+          "change_payment_method_link_label": "تغيير طريقة الدفع",
+          "change_delivery_method_link_label": "تغيير طريقة التسليم"
+        },
+        "block_title": "راجع معلوماتك"
       },
       "order_payment_collection": {
         "changes_summary": {
@@ -1961,7 +1987,8 @@
         "inventory": {
           "sold_out": {
             "link": "العودة إلى المتجر",
-            "storefront_body": "ارجع إلى المتجر لمواصلة التسوق"
+            "storefront_body": "ارجع إلى المتجر لمواصلة التسوق",
+            "heading": "نفدت الكمية في سلة التسوق الخاصة بك"
           }
         },
         "estimated_wait_time": {
@@ -2007,7 +2034,9 @@
           "errors": {
             "permission_denied": "لم نتمكن من تحديد موقعك. حاول مرة أخرى."
           }
-        }
+        },
+        "selector_tabs": "محدد نقطة الالتقاط",
+        "no_pickup_points_found": "لم يتم العثور على نقاط استلام"
       },
       "notice_banner": {
         "all_violations_email_link": "بريد إلكتروني",
@@ -2086,7 +2115,8 @@
       },
       "wallets": {
         "scrim": {
-          "cancel": "يلغي"
+          "cancel": "يلغي",
+          "and_return_to_checkout": "ثم العودة إلى صفحة الدفع"
         },
         "place_order": "قم بتقديم الطلب",
         "errors": {
@@ -2100,13 +2130,15 @@
           },
           "invalid": {
             "billing_phone": "أدخل عنوان فوترة صحيحًا ورقم هاتف",
-            "reduction_code": "أدخل رمز خصم صالح أو بطاقة هدية"
+            "reduction_code": "أدخل رمز خصم صالح أو بطاقة هدية",
+            "emirate": "أدخل إمارة صالحة"
           },
           "formatting": {
             "first_name_too_long": "الاسم الأول يحتوي على عدد كبير جدًا من الأحرف"
           }
         },
-        "shipping_line_label": "شحن"
+        "shipping_line_label": "شحن",
+        "logged_in": "متصل بـ {{email}}"
       },
       "customer_payment_methods": {
         "update_card_button_label": "تحديث البطاقة",
@@ -2152,14 +2184,17 @@
         "subtitle_must_use": "سيتم شحن طلبك إلى هذا العنوان."
       },
       "offsite_payment_failed": {
-        "payment_not_processed_title": "فشلت عملية الدفع"
+        "payment_not_processed_title": "فشلت عملية الدفع",
+        "title": "فشلت عملية الدفع خارج الموقع",
+        "payment_link_expired_title": "انتهت صلاحية رابط الدفع"
       },
       "too_many_requests": {
         "return_to_cart": "العودة إلى سلة التسوق"
       },
       "shipping_errors": {
         "invalid_selected_address": "عنوان الشحن المحدد غير صالح",
-        "unavailable_selected_address": "الشحن غير متوفر للعنوان المحدد"
+        "unavailable_selected_address": "الشحن غير متوفر للعنوان المحدد",
+        "title": "الشحن غير متوفر"
       },
       "mor_policies": {
         "terms_and_conditions": "شروط وأحكام التاجر المسجل"
@@ -2181,10 +2216,28 @@
           },
           "accessibility": {
             "status": {
-              "validating": "عملية التحقق من صحة رقم ضريبة القيمة المضافة جارية"
+              "validating": "عملية التحقق من صحة رقم ضريبة القيمة المضافة جارية",
+              "invalid_number": "فشل طلب الإعفاء من ضريبة القيمة المضافة"
             }
-          }
+          },
+          "field": {
+            "label": "رقم ضريبة القيمة المضافة (اختياري)"
+          },
+          "vaulted": "رقم ضريبة القيمة المضافة: %{number}",
+          "badge": "رقم ضريبة القيمة المضافة: %{number}"
+        },
+        "tax_details": "تفاصيل ضريبية إضافية"
+      },
+      "embed": {
+        "payment": {
+          "payment_options": "اطلع على جميع خيارات الدفع"
         }
+      },
+      "split_delivery": {
+        "delivery_method": "طريقة التوصيل المجزأ"
+      },
+      "shop_pay_external": {
+        "return_to_store": "العودة إلى {{shopName}}"
       }
     },
     "pagination": {
@@ -2218,7 +2271,8 @@
     "errors": {
       "shop_404": {
         "owner_ctas": {
-          "admin_link_text": "مسؤل"
+          "admin_link_text": "مسؤل",
+          "fix_domain_link_text": "إعدادات نطاقك"
         },
         "ctas": {
           "open_a_store": {
@@ -2231,6 +2285,9 @@
         "heros": {
           "store_unavailable": "عذراً، هذا المتجر غير متوفر حالياً.",
           "no_storefront": "لا يمتلك هذا المتجر موقعًا إلكترونيًا حتى الآن."
+        },
+        "links": {
+          "explore_other_stores": "استكشف متاجر أخرى"
         }
       },
       "invalid": "غير صالح",
@@ -2245,7 +2302,10 @@
       "invalid_province_in_country": "ليست مقاطعة صالحة في %{country}",
       "less_than_or_equal_to": "يجب أن يكون أقل من أو يساوي %{count}",
       "invalid_type": "عذراً، لا نقبل هذا النوع من البطاقات",
-      "product_not_available": "المنتج غير متاح لهذا العميل."
+      "product_not_available": "المنتج غير متاح لهذا العميل.",
+      "gift_card_disabled": "بطاقة الهدايا معطلة",
+      "gift_card_expired": "انتهت صلاحية بطاقة الهدية",
+      "taken": "لقد اتخذت بالفعل"
     },
     "notices": {
       "order": {
@@ -2275,7 +2335,8 @@
           "complete": "مكتمل",
           "partial": "جزئي",
           "restocked": "تم إعادة التخزين"
-        }
+        },
+        "cash_on_delivery": "الدفع عند الاستلام (COD)"
       },
       "cart": {
         "generic_error": "خطأ في سلة التسوق",
@@ -2289,7 +2350,8 @@
         "buyer_cannot_purchase_for_company_locations": "لا يمكنك الشراء من هذا الموقع",
         "selling_plan_not_applicable": "لا يمكن تطبيق خطة البيع على هذا النوع",
         "cart_attributes_error": "تحتوي خصائص سلة التسوق على بيانات غير صالحة.",
-        "merchandise_not_applicable": "لا يمكن شراء المنتج بهذه المواصفات."
+        "merchandise_not_applicable": "لا يمكن شراء المنتج بهذه المواصفات.",
+        "link_no_longer_exists": "الرابط لم يعد موجوداً."
       },
       "line_item": {
         "item_status": {
@@ -2299,6 +2361,12 @@
       },
       "storefront": {
         "invalid_password": "كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى."
+      },
+      "customer": {
+        "password_reset_error": "خطأ في إعادة تعيين كلمة المرور"
+      },
+      "address": {
+        "error_updating": "حدث خطأ أثناء تحديث العنوان"
       }
     },
     "filters": {
@@ -2370,6 +2438,11 @@
     },
     "cart": {
       "discounts_with_count": "تم تطبيق خصومات بقيمة %{count}"
+    },
+    "store_availability": {
+      "pick_up_time": {
+        "immediately": "جاهز للاستلام الآن"
+      }
     }
   },
   "customer_accounts": {
@@ -2697,7 +2770,8 @@
           },
           "gallery_view": {
             "due_without_date": "الدفعة المستحقة",
-            "pay_to_confirm": "ادفع للتأكيد"
+            "pay_to_confirm": "ادفع للتأكيد",
+            "due": "تاريخ استحقاق الدفع {{date}}"
           }
         },
         "sort_title": "نوع",
@@ -2717,7 +2791,16 @@
         "plus_more_products": "+ {{numberOfAdditionalProducts}} منتجًا",
         "no_filtered_results_description": "قم بإزالة أو تعديل الفلاتر لعرض طلباتك",
         "sort_hide_options_accessibility_label": "إخفاء خيارات الفرز للطلبات المؤكدة.",
-        "sort_show_options_accessibility_label": "عرض خيارات الفرز للطلبات المؤكدة."
+        "sort_show_options_accessibility_label": "عرض خيارات الفرز للطلبات المؤكدة.",
+        "order_status_message": {
+          "list_view": {
+            "view_order_for_details": "اطلع على الطلب لمزيد من التفاصيل",
+            "last_updated": "آخر تحديث {{date}}"
+          },
+          "table_view": {
+            "estimated_delivery": "تاريخ التسليم المتوقع {{date}}"
+          }
+        }
       },
       "order_status": {
         "attempted_delivery_label": "محاولة تسليم",
@@ -2900,7 +2983,9 @@
               "one": "موعد استحقاق دفعتك هو {{count}} يومًا",
               "other": "موعد استحقاق دفعتك هو {{count}} يومًا"
             },
-            "banner_overdue_for_multiple_fulfillments": "المبلغ المستحق مقابل {{count}} عملية تنفيذ"
+            "banner_overdue_for_multiple_fulfillments": "المبلغ المستحق مقابل {{count}} عملية تنفيذ",
+            "title_with_date": "تاريخ استحقاق الدفع {{date}}",
+            "description_overdue": "دفعتك متأخرة."
           },
           "refund": {
             "title": "تم استرداد المبلغ",
@@ -2918,8 +3003,12 @@
           },
           "due_date": "تاريخ الاستحقاق {{date}}",
           "total_balance": "الرصيد الإجمالي",
-          "title": "حالة الدفع"
-        }
+          "title": "حالة الدفع",
+          "canceled": {
+            "description": "لم يتم توجيه أي تهمة إليك."
+          }
+        },
+        "loading": "تفاصيل طلب التحميل"
       },
       "payment_methods": {
         "payment_delete": {
@@ -2966,7 +3055,9 @@
         "contact_phone_number": "رقم التليفون",
         "location_picker_label": "اسم الموقع",
         "payment_terms": "شروط الدفع",
-        "tax_exemptions": "الإعفاءات الضريبية"
+        "tax_exemptions": "الإعفاءات الضريبية",
+        "deposit_percentage": "إيداع {{percentage}}",
+        "staff_and_permissions_title": "الموظفون والتصاريح"
       },
       "location_selection": {
         "selection_cancel_button": "يلغي",
@@ -2974,7 +3065,9 @@
         "list_accessibility_label": "قائمة المواقع",
         "loading_store_accessibility_message": "ذاهب إلى المتجر",
         "clear_search": "مسح البحث",
-        "list_loading_address_accessibility_message": "عنوان التحميل لـ {{locationName}}"
+        "list_loading_address_accessibility_message": "عنوان التحميل لـ {{locationName}}",
+        "list_item_without_address_accessibility_label": "{{name}} : لا يوجد عنوان",
+        "no_location_title": "الطلبات الشخصية فقط"
       },
       "orders": {
         "order_list_column_headers_status": "حالة",
@@ -2988,11 +3081,18 @@
           }
         },
         "order_list_column_headers_location": "موقع",
-        "order_list_column_headers_contact": "اتصال"
+        "order_list_column_headers_contact": "اتصال",
+        "removed_company_contact_tooltip": "تم فصله من الشركة"
       },
       "account_information": {
         "company_card_section_accessibility_label": "شركة",
         "company_card_name_label": "اسم الشركة"
+      },
+      "addresses": {
+        "add_shipping_address_button": "أضف عنوان الشحن",
+        "add_shipping_address_section_accessibility_label": "أضف عنوان الشحن",
+        "save_new_billing_address_accessibility_label": "حفظ عنوان الفواتير",
+        "save_new_shipping_address_accessibility_label": "حفظ عنوان الشحن"
       }
     },
     "errors": {
@@ -3489,7 +3589,9 @@
       "title": "العناوين",
       "delete_confirmation_button": "حذف العنوان",
       "edit_modal_title": {
-        "default": "تعديل العنوان"
+        "default": "تعديل العنوان",
+        "billing": "تعديل عنوان الفواتير",
+        "shipping": "تعديل عنوان الشحن"
       },
       "save_new_address_accessibility_label": "حفظ العنوان"
     },
@@ -3506,8 +3608,11 @@
         "title": "حساب تعريفي",
         "no_name_provided_accessibility_label": "لم يتم إضافة أي اسم",
         "errors": {
-          "name_cannot_contain_html_tags": "لا يمكن أن يحتوي {{fieldName}} على وسوم HTML"
-        }
+          "name_cannot_contain_html_tags": "لا يمكن أن يحتوي {{fieldName}} على وسوم HTML",
+          "email_cant_be_blank": "لا يمكن أن يكون البريد الإلكتروني فارغًا"
+        },
+        "cancel_accessibility_label": "إلغاء تعديل الملف الشخصي",
+        "email_help_text": "لا يمكن تعديل البريد الإلكتروني"
       },
       "add_button": "يضيف",
       "verify_new_email_modal": {
@@ -3515,7 +3620,9 @@
         "cancel_button": "يلغي",
         "title": "تأكيد البريد الإلكتروني",
         "one_time_password_label": "رمز مكون من 6 أرقام",
-        "email_resend_button": "أعد إرسال الرمز"
+        "email_resend_button": "أعد إرسال الرمز",
+        "cancel_button_accessibility_label": "إلغاء تعديل البريد الإلكتروني",
+        "email_resend_button_success_toast_message": "تم إرسال رمز التحقق"
       },
       "email_update_success_modal": {
         "title": "تأكيد البريد الإلكتروني"
@@ -3534,14 +3641,20 @@
       "attention": "انتباه",
       "auto_complete_title": "اقتراحات",
       "section_title_accessibility_label": "إضافة عنوان",
-      "creation_success_notification": "تمت إضافة العنوان"
+      "creation_success_notification": "تمت إضافة العنوان",
+      "billing_address": "استخدم كعنوان للفواتير",
+      "default_address_creation_success_notification": "تمت إضافة العنوان الافتراضي",
+      "loading_form_accessibility_message": "تحميل نموذج العنوان"
     },
     "account_menu": {
       "signed_out_state": {
         "alternate_divider": "أو",
         "email_field_label": "بريد إلكتروني",
         "orders_button": "طلبات",
-        "profile_button": "حساب تعريفي"
+        "profile_button": "حساب تعريفي",
+        "section_divider": "طرق أخرى لتسجيل الدخول",
+        "continue_with_google": "تابع مع جوجل",
+        "continue_with_facebook": "تابع عبر فيسبوك"
       },
       "signed_in_state": {
         "orders_button": "طلبات",
@@ -3582,15 +3695,27 @@
       "switch_country": "تغيير البلد",
       "contact_email_subject": "الاتصال من متجر {{shopName}} عبر الإنترنت",
       "document_title": "{{sectionName}} - {{shopName}} - الحساب",
-      "location_switcher_toast_message": "تم تغيير الموقع إلى {{locationName}}"
+      "location_switcher_toast_message": "تم تغيير الموقع إلى {{locationName}}",
+      "close_menu_accessibility_label": "إغلاق قائمة التنقل الرئيسية",
+      "loading_policy_content_accessibility_label": "تحميل محتوى السياسة",
+      "open_menu_accessibility_label": "افتح قائمة التنقل الرئيسية"
     },
     "callback": {
       "try_again": "حاول ثانية"
     },
     "date": {
       "humanize": {
-        "lessThanOneMinuteAgo": "الآن"
+        "lessThanOneMinuteAgo": "الآن",
+        "lessThanOneHourAgo": {
+          "one": "{{count}} دقيقة مضت",
+          "other": "{{count}} دقيقة مضت"
+        },
+        "yesterday": "أمس في الساعة {{time}}",
+        "tomorrow": "غدًا في الساعة {{time}}"
       }
+    },
+    "announcement_bar": {
+      "close_label": "إغلاق شريط الإعلانات"
     }
   },
   "customer": {
