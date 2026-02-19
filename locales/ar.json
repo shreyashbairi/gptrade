@@ -962,153 +962,6 @@
             "other": "لم تعد طريقة التوصيل المختارة متاحة لهذه المنتجات."
           }
         }
-      },
-      "wallets": {
-        "payment_in_progress_body": "جارٍ معالجة دفعتك. سيتم إكمال طلبك قريبًا.",
-        "call_to_action": "ادفع باستخدام {{walletName}}",
-        "place_order": "قم بتقديم الطلب",
-        "redirection_notice": "سيتم تحويلك إلى {{walletName}} لإتمام عملية الشراء",
-        "recovery_notice": "هناك مشكلة في تفاصيل طلبك. يرجى تحديث معلوماتك لإتمام عملية الدفع.",
-        "errors": {
-          "unavailable": {
-            "title": "{{walletName}} غير متوفر",
-            "description": "{{walletName}} غير متوفر. استخدم طريقة دفع أخرى أو حاول مرة أخرى لاحقاً.",
-            "instructions": "حدثت مشكلة في {{walletName}} . يرجى العودة إلى المتجر للمحاولة مرة أخرى أو إتمام عملية الشراء بطريقة أخرى.",
-            "unavailable_for_country": "{{walletName}} غير متوفر في {{countryName}} . اختر طريقة دفع أخرى لإتمام عملية الشراء"
-          },
-          "unavailable_terminal": {
-            "instructions": "{{walletName}} غير متوفر حاليًا لطلبك. لمتابعة عملية الشراء، اختر طريقة دفع أخرى."
-          },
-          "generic": "حدثت مشكلة في {{walletName}} . حاول مرة أخرى أو استخدم طريقة دفع مختلفة.",
-          "discount_code": "لا يمكن تطبيق رمز الخصم هذا. راجع الرمز وحاول مرة أخرى.",
-          "terminal": "حدثت مشكلة في {{walletName}} ، يرجى استخدام طريقة دفع أخرى.",
-          "detour": {
-            "stock_problems": "بعض المنتجات لم تعد متوفرة. أغلق {{walletName}} وحاول مرة أخرى.",
-            "price_change": "لقد تغيرت أسعار بعض المنتجات. أغلق {{walletName}} لمراجعة طلبك وحاول مرة أخرى.",
-            "queue": "لقد تم وضعك في قائمة انتظار الدفع. أغلق {{walletName}} للمتابعة.",
-            "currency_change": "لا يمكنك استخدام عنوان مختلف مع {{walletName}} . استخدم العنوان الأصلي، أو جرب طريقة دفع مختلفة."
-          },
-          "unsupported": {
-            "address": "لا يمكن للتاجر التوصيل إلى هذا العنوان",
-            "wallet_is_unavailable": "لا يمكن استخدام {{walletName}} مع هذا العنوان. اختر عنوانًا مختلفًا أو أغلق {{walletName}} لإتمام عملية الشراء.",
-            "postal_code": "هذا الموقع غير مدعوم"
-          },
-          "outdated": {
-            "shipping_method": "لقد تغيرت خيارات الشحن لطلبك. يرجى مراجعة اختيارك.",
-            "payment_terms": "لقد تغيرت شروط الدفع. راجع طلبك"
-          },
-          "invalid": {
-            "shipping_address": "أدخل عنوان شحن صحيح",
-            "billing_address": "أدخل عنوان فوترة صحيحًا",
-            "shipping_option": "اختر خيار شحن صالح",
-            "email": "أدخل بريدًا إلكترونيًا صحيحًا",
-            "zone": "أدخل ولاية / مقاطعة صالحة",
-            "billing_zone": "أدخل عنوان فوترة صالحًا (الولاية/المقاطعة)",
-            "emirate": "أدخل إمارة صالحة",
-            "postal_code": "أدخل رمزًا بريديًا صحيحًا",
-            "phone": "أدخل رقم هاتف صحيح",
-            "billing_phone": "أدخل عنوان فوترة صحيحًا ورقم هاتف",
-            "reduction_code": "أدخل رمز خصم صالح أو بطاقة هدية",
-            "billing_must_match_shipping": "يجب أن يتطابق عنوان الشحن",
-            "billing_zip": "أدخل عنوان فوترة صحيحًا / الرمز البريدي"
-          },
-          "missing": {
-            "first_name": "أدخل الاسم الأول",
-            "billing_first_name": "أدخل اسمك الأول في عنوان الفوترة",
-            "last_name": "أدخل اسم العائلة",
-            "address1": "أدخل عنوانًا",
-            "billing_address1": "أدخل عنوان الفوترة",
-            "address2": "ادخل إلى شقة، جناح، إلخ.",
-            "billing_address2": "أدخل عنوان الفاتورة: شقة، جناح، إلخ.",
-            "city": "ادخل مدينة",
-            "billing_city": "أدخل مدينة عنوان الفوترة",
-            "province": "اختر ولاية / مقاطعة",
-            "billing_province": "حدد الولاية / المقاطعة لعنوان الفوترة",
-            "country": "اختر بلدًا/منطقة",
-            "zip": "أدخل الرمز البريدي",
-            "billing_zip": "أدخل الرمز البريدي لعنوان الفاتورة",
-            "phone": "أدخل رقم الهاتف",
-            "contact_info": "أدخل معلومات الاتصال"
-          },
-          "formatting": {
-            "name_contains_emojis": "احذف الرموز التعبيرية من اسمك",
-            "postal_code_contains_emoji": "احذف الرموز التعبيرية من الرمز البريدي الخاص بك",
-            "first_name_too_long": "الاسم الأول يحتوي على عدد كبير جدًا من الأحرف",
-            "last_name_too_long": "يحتوي اسم العائلة على عدد كبير جدًا من الأحرف",
-            "address_too_long": "سطر العنوان طويل جدًا"
-          },
-          "select_different_shipping_address_to_resolve_errors": "عنوان الشحن الخاص بك غير صالح. اختر عنوانًا مختلفًا أو استخدم عنوانًا جديدًا.",
-          "processing_error_checkout_as_guest": "حدثت مشكلة أثناء معالجة دفعتك. حاول مرة أخرى أو {{checkout_as_guest_link}} ."
-        },
-        "scrim": {
-          "continue_purchase_in_window": "أكمل عملية الشراء في نافذة {{walletName}}",
-          "and_return_to_checkout": "ثم العودة إلى صفحة الدفع",
-          "cancel": "يلغي"
-        }
-      },
-      "note": {
-        "length_exceeds_maximum": "قلل حجم الملاحظة إلى 5000 حرف أو أقل."
-      },
-      "offsite_payment_failed": {
-        "title": "فشلت عملية الدفع خارج الموقع",
-        "payment_not_processed_title": "فشلت عملية الدفع",
-        "payment_not_processed_text": "حاول مسح رمز الاستجابة السريعة مرة أخرى. إذا استمرت المشكلة، فأبلغ موظفينا وجرّب طريقة دفع أخرى.",
-        "payment_link_expired_title": "انتهت صلاحية رابط الدفع",
-        "payment_link_expired_text": "حاول مسح رمز الاستجابة السريعة مرة أخرى."
-      },
-      "one": {
-        "errors": {
-          "merchandise": {
-            "gift_card_price_must_be_greater_than_zero": "يجب أن يكون سعر بطاقة الهدية أكبر من 0.",
-            "gift_card_price_must_not_exceed_limit": "يجب ألا يتجاوز سعر بطاقة الهدية %{gift_card_limit}.",
-            "subtotal_limit_reached": "تم الوصول إلى الحد الأقصى لقيمة بنود الفاتورة.",
-            "signature_mismatch": "عدم تطابق توقيع البضائع للسطر %{stable_id}."
-          }
-        }
-      },
-      "remote": {
-        "errors": {
-          "only_remote_merchandise_lines": "لا تحتوي صفحة الدفع إلا على منتجات عن بُعد. يلزم إعادة توجيهك إلى المتجر عن بُعد لإتمام عملية الدفع.",
-          "currency_mismatch": "لا يمكن إضافة هذا المنتج إلى سلة التسوق الخاصة بك لأنه من متجر يستخدم عملة مختلفة.",
-          "currency_mismatch_removal": "تمت إزالة أحد المنتجات من سلة التسوق الخاصة بك لأنه من متجر يستخدم عملة مختلفة.",
-          "max_remote_shops_exceeded": "لا يمكن إضافة هذا المنتج لأن سلة التسوق الخاصة بك تحتوي بالفعل على الحد الأقصى من المنتجات من متاجر أخرى."
-        }
-      },
-      "units": {
-        "milligram": "ملغ",
-        "kilogram": "كيلوغرام",
-        "milliliter": "مل",
-        "cubic_meter": "م³",
-        "millimeter": "مم",
-        "centimeter": "سم",
-        "square_meter": "م²",
-        "ounce": "أونصة",
-        "pound": "رطل",
-        "fluid_ounce": "أونصة سائلة",
-        "pint": "نقطة",
-        "quart": "كيو تي",
-        "gallon": "غال",
-        "inch": "في",
-        "foot": "قدم",
-        "yard": "يارد",
-        "square_foot": "قدم مربع",
-        "item": "غرض"
-      },
-      "memberships": {
-        "delivery_promise_unfulfillable": "العنوان غير مدعوم للعضوية الحالية.",
-        "items_split_across_locations_unsupported": "خدمة التوصيل السريع غير متاحة لطلبك. تم تحديث خيارات الشحن الخاصة بك."
-      },
-      "editor": {
-        "navigation": {
-          "store_logo_accessibility_label": "انتقل إلى المتجر الإلكتروني"
-        }
-      },
-      "tooltip": {
-        "accessibility_label_context": "مزيد من المعلومات حول %{context}",
-        "additional_payment_methods": "طرق دفع إضافية"
-      },
-      "too_many_requests": {
-        "title": "محاولات كثيرة جداً للخروج"
       }
     }
   },
@@ -1651,6 +1504,160 @@
       "message": "رسالة",
       "max_characters": "{{ max_chars }} حرفًا كحد أقصى",
       "send_on_label": "إرسال (اختياري)"
+    }
+  },
+  "sections": {
+    "announcements": {
+      "announcement": "إعلان",
+      "announcement_bar": "شريط الإعلانات"
+    },
+    "header": {
+      "announcement": "إعلان",
+      "menu": "قائمة طعام",
+      "cart_count": {
+        "one": "{{ count }} عنصر",
+        "other": "{{ count }} عنصرًا"
+      }
+    },
+    "cart": {
+      "title": "سلة التسوق الخاصة بك",
+      "caption": "عربات التسوق",
+      "remove_title": "إزالة {{ title }}",
+      "estimated_total": "الإجمالي المُقدّر",
+      "new_estimated_total": "إجمالي التقديرات الجديدة",
+      "note": "تعليمات خاصة بالطلب",
+      "checkout": "الدفع",
+      "empty": "سلة التسوق الخاصة بك فارغة",
+      "cart_error": "حدث خطأ أثناء تحديث سلة التسوق. يرجى المحاولة مرة أخرى.",
+      "cart_quantity_error_html": "يمكنك إضافة {{ quantity }} فقط من هذا المنتج إلى سلة التسوق الخاصة بك.",
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "الرسوم والضرائب مشمولة. يتم احتساب الخصومات وتكاليف <a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند إتمام عملية الشراء.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "الرسوم والضرائب مشمولة. يتم احتساب الخصومات وتكاليف الشحن عند إتمام عملية الشراء.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "الضرائب مشمولة. يتم احتساب الخصومات وتكاليف <a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند إتمام عملية الشراء.",
+      "taxes_included_shipping_at_checkout_without_policy": "الضرائب مشمولة. يتم احتساب الخصومات وتكاليف الشحن عند إتمام عملية الشراء.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "الرسوم الجمركية مشمولة. يتم احتساب الضرائب والخصومات وتكاليف <a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند إتمام عملية الشراء.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "الرسوم الجمركية مشمولة. يتم احتساب الضرائب والخصومات وتكاليف الشحن عند إتمام عملية الشراء.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "يتم احتساب الضرائب والخصومات وتكاليف <a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند إتمام عملية الشراء.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "يتم احتساب الضرائب والخصومات وتكاليف الشحن عند إتمام عملية الشراء.",
+      "headings": {
+        "product": "منتج",
+        "total": "المجموع",
+        "quantity": "كمية",
+        "image": "صورة المنتج"
+      },
+      "update": "تحديث",
+      "login": {
+        "title": "هل لديك حساب؟",
+        "paragraph_html": "<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\" class=\"link underlined-link\">سجّل الدخول</a> لإتمام عملية الشراء بشكل أسرع."
+      }
+    },
+    "footer": {
+      "payment": "طرق الدفع"
+    },
+    "featured_blog": {
+      "view_all": "عرض الكل",
+      "onboarding_title": "منشور مدونة",
+      "onboarding_content": "قدّم لعملائك ملخصًا لمنشور مدونتك"
+    },
+    "featured_collection": {
+      "view_all": "عرض الكل",
+      "view_all_label": "عرض جميع المنتجات في مجموعة {{ collection_name }}"
+    },
+    "collection_list": {
+      "view_all": "عرض الكل"
+    },
+    "collection_template": {
+      "empty": "لم يتم العثور على منتجات",
+      "title": "مجموعة",
+      "use_fewer_filters_html": "استخدم عددًا أقل من الفلاتر أو <a class=\"&lt;span class='notranslate'&gt;{{ class }}&lt;/span&gt;\" href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">قم بإزالة جميعها</a>"
+    },
+    "video": {
+      "load_video": "تحميل الفيديو: {{ description }}"
+    },
+    "slideshow": {
+      "load_slide": "تحميل الشريحة",
+      "previous_slideshow": "الشريحة السابقة",
+      "next_slideshow": "الشريحة التالية",
+      "pause_slideshow": "إيقاف عرض الشرائح مؤقتًا",
+      "play_slideshow": "تشغيل عرض الشرائح",
+      "carousel": "كاروسيل",
+      "slide": "شريحة"
+    },
+    "page": {
+      "title": "عنوان الصفحة"
+    },
+    "quick_order_list": {
+      "product_total": "المجموع الفرعي للمنتج",
+      "view_cart": "عرض سلة التسوق",
+      "each": "{{ money }} /ea",
+      "product": "منتج",
+      "variant": "متغير",
+      "variant_total": "إجمالي المتغيرات",
+      "items_added": {
+        "one": "تمت إضافة {{ quantity }} عنصر",
+        "other": "تمت إضافة {{ quantity }} عنصرًا"
+      },
+      "items_removed": {
+        "one": "تمت إزالة {{ quantity }} عنصر",
+        "other": "تمت إزالة {{ quantity }} عنصرًا"
+      },
+      "product_variants": "أنواع المنتجات",
+      "total_items": "إجمالي العناصر",
+      "remove_all_single_item_confirmation": "هل تريد إزالة عنصر واحد من سلة التسوق؟",
+      "remove_all_items_confirmation": "هل تريد إزالة جميع العناصر التي تحتوي على {{ quantity }} من سلة التسوق الخاصة بك؟",
+      "remove_all": "إزالة الكل",
+      "cancel": "يلغي",
+      "min_error": "يبلغ الحد الأدنى لهذا المنتج {{ min }}",
+      "max_error": "يبلغ الحد الأقصى لهذا العنصر {{ max }}",
+      "step_error": "لا يمكنك إضافة هذا العنصر إلا بزيادات قدرها {{ step }}"
+    }
+  },
+  "general": {
+    "password_page": {
+      "login_form_heading": "ادخل إلى المتجر باستخدام كلمة المرور:",
+      "login_password_button": "أدخل باستخدام كلمة المرور",
+      "login_form_password_label": "كلمة المرور",
+      "login_form_password_placeholder": "كلمة مرورك",
+      "login_form_error": "كلمة مرور خاطئة!",
+      "login_form_submit": "يدخل",
+      "admin_link_html": "هل أنت صاحب المتجر؟ <a href=\"/admin\" class=\"link underlined-link\">سجّل دخولك هنا</a>",
+      "powered_by_shopify_html": "سيتم تشغيل هذا المتجر بواسطة {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "شارك على فيسبوك",
+        "share_on_twitter": "شارك على X",
+        "share_on_pinterest": "حفظ على بنترست"
+      },
+      "links": {
+        "twitter": "X (تويتر)",
+        "facebook": "فيسبوك",
+        "pinterest": "بينترست",
+        "instagram": "انستغرام",
+        "tumblr": "تمبلر",
+        "snapchat": "سناب شات",
+        "youtube": "يوتيوب",
+        "vimeo": "فيميو",
+        "tiktok": "تيك توك"
+      }
+    },
+    "continue_shopping": "تابع التسوق",
+    "pagination": {
+      "label": "ترقيم الصفحات",
+      "page": "الصفحة {{ number }}",
+      "next": "الصفحة التالية",
+      "previous": "الصفحة السابقة"
+    },
+    "search": {
+      "search": "يبحث",
+      "reset": "مصطلح بحث واضح"
+    },
+    "cart": {
+      "view": "عرض سلة التسوق ( {{ count }} )",
+      "view_empty_cart": "عرض سلة التسوق",
+      "item_added": "تمت إضافة المنتج إلى سلة التسوق الخاصة بك"
+    },
+    "share": {
+      "close": "إغلاق المشاركة"
     }
   }
 }
