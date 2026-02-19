@@ -2347,23 +2347,44 @@
       "shop_404": {
         "owner_ctas": {
           "admin_link_text": "مسؤل",
-          "fix_domain_link_text": "إعدادات نطاقك"
+          "fix_domain_link_text": "إعدادات نطاقك",
+          "header": "هل أنت صاحب المتجر؟",
+          "fix_domain": "بعد الانتهاء من إعداد عنوان موقعك الإلكتروني الجديد، انتقل إلى %{domain_settings_link}. انقر على \"ربط النطاق\" وأدخل: %{domain}.<br> إذا كنت تواجه مشكلة في الدخول إلى متجرك، فجرب صفحة %{forgot_your_store_link}.",
+          "forgot_your_store_link_text": "نسيت متجرك",
+          "add_storefront": "يمكنك إعداد موقعك الإلكتروني بإضافة قناة المتجر الإلكتروني في ملف %{admin_link}. إذا واجهت مشكلة في الدخول إلى متجرك، فجرّب صفحة %{forgot_your_store_link}."
         },
         "ctas": {
           "open_a_store": {
-            "link_text": "سجل الآن"
+            "link_text": "سجل الآن",
+            "header": "افتح متجرًا جديدًا على Shopify",
+            "caption": "ابدأ تجربة مجانية لمدة 3 أيام، ثم استمر مقابل دولار واحد شهريًا للأشهر الثلاثة التالية."
           },
           "sell_in_person": {
-            "header": "البيع شخصياً"
+            "header": "البيع شخصياً",
+            "caption": "احصل على الميزات التي تحتاجها لإدارة متجر البيع بالتجزئة الخاص بك سواء كنت تبدأ مشروعك أو تقوم بتوسيع نطاقه.",
+            "link_text": "ابدأ تجربتك المجانية"
+          },
+          "editions": {
+            "header": "اطلع على إصدارات Shopify",
+            "caption": "بفضل أكثر من 100 تحديث للمنتجات، يمكنك أن تكون أكثر إنتاجية وإبداعًا وقوة في التجارة مما كنت تتخيله على الإطلاق.",
+            "link_text": "استكشف أحدث الإصدارات"
+          },
+          "store_owner": {
+            "header": "هل أنت صاحب المتجر؟",
+            "caption": "هل تواجه مشكلة في الدخول إلى متجرك؟ جرّب ميزة %{forgot_your_store_link}. إذا كنت ترغب في إعادة تفعيل متجرك، تواصل مع %{shopify_support_link}.",
+            "shopify_support_link_text": "دعم Shopify"
           }
         },
         "heros": {
           "store_unavailable": "عذراً، هذا المتجر غير متوفر حالياً.",
-          "no_storefront": "لا يمتلك هذا المتجر موقعًا إلكترونيًا حتى الآن."
+          "no_storefront": "لا يمتلك هذا المتجر موقعًا إلكترونيًا حتى الآن.",
+          "store_not_exist": "هذا المتجر غير موجود."
         },
         "links": {
-          "explore_other_stores": "استكشف متاجر أخرى"
-        }
+          "explore_other_stores": "استكشف متاجر أخرى",
+          "start_free_trial": "ابدأ تجربة مجانية"
+        },
+        "title": "أنشئ موقعًا للتجارة الإلكترونية وابدأ البيع عبر الإنترنت! برنامج التجارة الإلكترونية من Shopify"
       },
       "invalid": "غير صالح",
       "invalid_for_card_type": "غير صالح",
@@ -2380,7 +2401,32 @@
       "product_not_available": "المنتج غير متاح لهذا العميل.",
       "gift_card_disabled": "بطاقة الهدايا معطلة",
       "gift_card_expired": "انتهت صلاحية بطاقة الهدية",
-      "taken": "لقد اتخذت بالفعل"
+      "taken": "لقد اتخذت بالفعل",
+      "blocked_address": "هذا الموقع غير مدعوم",
+      "credit_card_session_expired": "انتهت صلاحية تفويض بطاقة الائتمان، يرجى إدخال معلومات الدفع مرة أخرى. لم يتم خصم أي مبلغ من بطاقتك.",
+      "invalid_email": "يجب أن يكون عنوان بريد إلكتروني صالحًا",
+      "discount_disabled": "تم تعطيل هذا الخصم",
+      "discount_expired": "لم يعد هذا الخصم ساريًا.",
+      "discount_not_found": "تعذر العثور على خصم صالح يطابق الرمز المدخل",
+      "gift_card_already_applied": "تم تطبيق الرمز بالفعل على عملية الدفع الخاصة بك",
+      "gift_card_code_invalid": "الرمز غير صالح",
+      "gift_card_currency_mismatch": "بطاقة هديتك بعملة %{gift_card_currency}. تواصل معنا لإعادة إصدارها بعملة %{checkout_currency}.",
+      "bad_domain": "يحتوي على اسم نطاق غير صالح",
+      "contains_html_tags": "لا يمكن أن تحتوي على علامات HTML",
+      "too_short": "قصير جدًا (الحد الأدنى هو %{count} حرفًا)",
+      "too_long": "طويل جدًا (الحد الأقصى هو %{count} حرفًا)",
+      "password_mismatch": "يجب أن تتطابق كلمة المرور المقدمة",
+      "contains_spaces": "يبدأ أو ينتهي بمسافات.",
+      "invalid_for_country": "غير صالح لـ %{country}",
+      "invalid_state_in_country": "ليست ولاية صالحة في %{country}",
+      "invalid_region_in_country": "ليست منطقة صالحة في %{country}",
+      "not_supported": "غير مدعوم",
+      "full_name_required": "أدخل الاسم الأول واسم العائلة",
+      "invalid_format": "التنسيق غير صالح",
+      "invalid_start_date_or_issue_number_for_debit": "يلزم وجود تاريخ بدء أو رقم إصدار صالح",
+      "invalid_expiry_year": "سنة انتهاء الصلاحية غير صالحة",
+      "reset_password_html": "هذا البريد الإلكتروني مرتبط بالفعل بحساب. إذا كان هذا الحساب خاصًا بك، يمكنك <a href=\"/account/login#recover\">إعادة تعيين كلمة المرور الخاصة بك.</a>",
+      "verify_email": "لقد أرسلنا بريدًا إلكترونيًا إلى %{customer_email}، يرجى النقر على الرابط المرفق للتحقق من عنوان بريدك الإلكتروني."
     },
     "notices": {
       "order": {
@@ -2392,7 +2438,8 @@
           "pending": "قيد الانتظار",
           "refunded": "تم استرداد المبلغ",
           "expired": "منتهي الصلاحية",
-          "partially_paid": "مدفوع جزئياً"
+          "partially_paid": "مدفوع جزئياً",
+          "partially_refunded": "تم استرداد جزء من المبلغ"
         },
         "transaction_status": {
           "error": "خطأ",
@@ -2415,7 +2462,8 @@
           "partial": "جزئي",
           "restocked": "تم إعادة التخزين"
         },
-        "cash_on_delivery": "الدفع عند الاستلام (COD)"
+        "cash_on_delivery": "الدفع عند الاستلام (COD)",
+        "not_available": "هذا الطلب غير متوفر"
       },
       "cart": {
         "generic_error": "خطأ في سلة التسوق",
@@ -2463,17 +2511,31 @@
       "line_item": {
         "item_status": {
           "add_variant": "تمت إضافة %{delta}",
-          "increment_item": "تمت إضافة %{delta}"
+          "increment_item": "تمت إضافة %{delta}",
+          "decrement_item": "تمت إزالة %{delta} من %{total}",
+          "decrement_fulfilled_line_item": "تم إرجاع %{delta} من %{total}",
+          "decrement_return_line_item": "تمت إزالة %{delta} من الإرجاع"
         }
       },
       "storefront": {
         "invalid_password": "كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى."
       },
       "customer": {
-        "password_reset_error": "خطأ في إعادة تعيين كلمة المرور"
+        "password_reset_error": "خطأ في إعادة تعيين كلمة المرور",
+        "subscribe_error": "خطأ في الاشتراك",
+        "unsubscribe_error": "خطأ في إلغاء الاشتراك",
+        "no_account_found": "لم يتم العثور على حساب مرتبط بهذا البريد الإلكتروني.",
+        "invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "denylisted_reset_password": "تعذر الوصول إلى حسابك لأن كلمة المرور الحالية غير آمنة. ستتلقى رسالة بريد إلكتروني لتحديث كلمة مرورك.",
+        "signup_disabled": "تم تعطيل إنشاء حسابات العملاء."
       },
       "address": {
-        "error_updating": "حدث خطأ أثناء تحديث العنوان"
+        "error_updating": "حدث خطأ أثناء تحديث العنوان",
+        "updated": "تم تحديث العنوان بنجاح.",
+        "created": "تم إنشاء العنوان بنجاح",
+        "error_creating": "حدث خطأ أثناء إنشاء العنوان.",
+        "deleted": "تم حذف العنوان بنجاح",
+        "error_deleting": "حدث خطأ أثناء حذف العنوان."
       },
       "tags": {
         "add_articles": "تضييق نطاق البحث ليشمل المقالات التي تحتوي أيضًا على الوسم %{tag}",
@@ -2522,7 +2584,13 @@
     "collections": {
       "sorting": {
         "best_selling": "الأكثر مبيعاً",
-        "manual": "مميز"
+        "manual": "مميز",
+        "az": "أبجديًا، AZ",
+        "za": "أبجديًا، ZA",
+        "price_ascending": "السعر، من الأقل إلى الأعلى",
+        "price_descending": "السعر، من الأعلى إلى الأدنى",
+        "date_ascending": "التاريخ، من الأقدم إلى الأحدث",
+        "date_descending": "التاريخ، من الأحدث إلى الأقدم"
       }
     },
     "email_marketing": {
