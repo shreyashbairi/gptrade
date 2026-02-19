@@ -364,8 +364,46 @@
           "due_today_next": "مستحق اليوم",
           "due_later": "إجمالي المبلغ المستحق %{due_at}",
           "due_on_fulfillment": "المبلغ الإجمالي المستحق عند إتمام عملية الشراء",
-          "due_on_fulfillment_next": "مستحق الدفع عند الإنجاز"
-        }
+          "due_on_fulfillment_next": "مستحق الدفع عند الإنجاز",
+          "due_on_receipt": "المبلغ الإجمالي المستحق عند الاستلام",
+          "due_later_checkout_to_draft": "المبلغ الإجمالي مستحق لاحقاً",
+          "total_paid": "إجمالي المبلغ المدفوع"
+        },
+        "maximum_discount_code_limit_reached": "لقد وصلت إلى الحد الأقصى لعدد أكواد الخصم. قم بإزالة كود موجود لاستخدام <strong style=\"text-transform:uppercase\">%{code}</strong> .",
+        "discount_code_application_failed": "لا يعمل <strong style=\"text-transform:uppercase\">الرمز %{code}</strong> حاليًا. تواصل معنا للحصول على المساعدة.",
+        "due_on_fulfillment": "مستحق الدفع عند الإنجاز",
+        "subscriptions": "الاشتراكات",
+        "duties_label": "الواجبات",
+        "duties_and_taxes_label": "الرسوم والضرائب",
+        "error_duties_tooltip": "يتم شحن هذا الطلب من دولة أخرى، لذا قد يتم فرض رسوم وضرائب عند التسليم.",
+        "may_be_charged_on_delivery": "قد يتم تحصيل رسوم عند التسليم",
+        "total_updated_label_with_price": "السعر الإجمالي المحدث: %{totalPrice}",
+        "updated_shipping_method": "طريقة الشحن المحدثة: %{shipping_method}",
+        "recurring_payments": "المدفوعات المتكررة",
+        "recurring_total_multiple_label": "يتضمن هذا الطلب رسومًا متكررة عند شراء عدة منتجات.",
+        "deferred_total_due_date_label": "إجمالي المبلغ المستحق {{date}}",
+        "deferred_total_due_date_label_next": "تاريخ الاستحقاق %{date}",
+        "full_price": "السعر الكامل: %{price}",
+        "custom_discount": "خصم مخصص",
+        "expand_component_information": {
+          "one": "عرض عدد العناصر %{count}",
+          "other": "عرض %{count} عنصرًا"
+        },
+        "collapse_component_information": {
+          "one": "إخفاء عنصر واحد (عدد العناصر)",
+          "other": "إخفاء %{count} عنصرًا"
+        },
+        "component_quantity_title": "%{الكمية} × %{اسم_المنتج}",
+        "discount_discovery": {
+          "add_code": "أضف خصمًا",
+          "merchandise_quantity_label": {
+            "one": "%{count} عنصر",
+            "other": "%{count} عنصرًا"
+          }
+        },
+        "alternative_payment_currency_total": "تم تحصيل المبلغ المستحق بنسبة %{amount_due}",
+        "pay_merchant_label": "ادفع لـ %{merchant_name}",
+        "discount_applies_to_subscription_items_only": "يسري هذا الخصم فقط على عناصر الاشتراك"
       },
       "processing": {
         "remote_shops_payments_processing": "معالجة المدفوعات",
@@ -1319,6 +1357,34 @@
           "free_for_first_n_order": {
             "one": "للطلب الأول",
             "other": "لأول %{count} طلب"
+          },
+          "free_shipping_cycles": {
+            "one": "شحن مجاني لـ %{count} طلب توصيل إضافي",
+            "other": "شحن مجاني لـ %{count} عملية توصيل إضافية"
+          },
+          "free_shipping_cycles_delivery_not_included": {
+            "one": "شحن مجاني لـ %{count} طلب توصيل",
+            "other": "شحن مجاني لـ %{count} عملية توصيل"
+          },
+          "first_n_order_free_with_cycle": {
+            "one": "شحن مجاني لـ %{count} طلب إضافي، ثم %{recurring_order_shipping_price}",
+            "other": "شحن مجاني لـ %{count} طلب توصيل إضافي، ثم %{recurring_order_shipping_price}"
+          },
+          "first_n_order_free_with_cycle_delivery_not_included": {
+            "one": "شحن مجاني لـ %{count} طلب توصيل، ثم %{recurring_order_shipping_price}",
+            "other": "شحن مجاني لـ %{count} عملية توصيل، ثم %{recurring_order_shipping_price}"
+          },
+          "max_cycles_base_shipping": {
+            "one": "عدد التوصيلات الإضافية %{count} مقابل %{shipping_price}",
+            "other": "%{count} عملية توصيل إضافية بسعر %{shipping_price} لكل منها"
+          },
+          "max_cycles_base_shipping_delivery_not_included": {
+            "one": "عدد الشحنات = {count} مقابل سعر الشحن %{shipping_price}",
+            "other": "%{count} عملية توصيل إضافية بسعر %{shipping_price} لكل منها"
+          },
+          "prepaid_free_shipping_with_cycles": {
+            "one": "شحن مجاني لأول دورة بنسبة %{cycle}، يليها سعر شحن الطلب المتكرر بنسبة %{recurring_order_shipping_price}",
+            "other": "شحن مجاني لأول دورة بنسبة %{cycle}، يليها سعر شحن الطلب المتكرر بنسبة %{recurring_order_shipping_price}"
           }
         },
         "one_time_purchase_shipping": "شحن لمرة واحدة",
@@ -1399,7 +1465,75 @@
         "split_shipping_option_recommended": "مُستَحسَن",
         "split_shipping_option_custom": "مخصص",
         "add_shipping_address": "أضف عنوان الشحن",
-        "choose_new_address": "اختر عنوانًا جديدًا"
+        "choose_new_address": "اختر عنوانًا جديدًا",
+        "title": "شحن",
+        "delivery_title": "توصيل",
+        "shipping_method_title": "طريقة الشحن",
+        "shipping_method_rollup_accessibility_label": "خيارات طريقة الشحن",
+        "shipping_method_one_time_purchase_group_title": "عملية شراء لمرة واحدة",
+        "shipping_method_first_shipment_group_title": {
+          "one": "الشحنة الأولى",
+          "other": "الشحنات الأولى"
+        },
+        "shipping_method_subscription_group_title": "الاشتراك",
+        "shipping_method_recurring_shipments_group_title": {
+          "one": "شحنة متكررة",
+          "other": "الشحنات المتكررة"
+        },
+        "subscription_shipping": "شحن الاشتراكات",
+        "subscription_local_delivery": "خدمة التوصيل المحلي عبر الاشتراك",
+        "subscription_pickup": "استلام الاشتراك",
+        "waiting_on_rate_notice": "الحصول على أسعار الشحن المتاحة...",
+        "waiting_on_pickup_location_notice": "جارٍ البحث عن مواقع الاستلام المتاحة...",
+        "no_rates_for_cart_or_destination_notice": "لا تتوفر أي طرق شحن لسلة التسوق أو العنوان الخاص بك",
+        "no_pickup_location_notice": "أحد منتجاتك على الأقل غير متاح للاستلام",
+        "no_rates_for_country_notice": "لم يتم العثور على أسعار الشحن لهذا العنوان.",
+        "no_rates_contact_notice": "تواصل معنا للحصول على مزيد من المعلومات",
+        "free_rate_label": "حر",
+        "cheapest_rate_label": "الأرخص",
+        "estimated_delivery_date": {
+          "one": "يوم عمل واحد",
+          "other": "%{count} أيام عمل"
+        },
+        "estimated_delivery_date_range": "من %{minimum} إلى %{maxum} يوم عمل",
+        "estimated_delivery_time": "وقت التسليم المتوقع %{time}",
+        "estimated_delivery_time_range": "وقت التسليم المتوقع: من الحد الأدنى للوقت إلى الحد الأقصى للوقت",
+        "delivery_today": "التوصيل في نفس اليوم %{time}",
+        "delivery_tomorrow": "التوصيل في اليوم التالي %{time}",
+        "two_day_delivery": "التوصيل خلال يومين %{time}",
+        "delivery": "موعد التسليم}",
+        "delivery_to": "التوصيل إلى",
+        "arrives_time": "يصل في الوقت المحدد %{time}",
+        "arrives_time_range": "يصل في الفترة من 80 دقيقة إلى 80 دقيقة.",
+        "estimated_time": "الوقت المقدر %{time}",
+        "estimated_time_range": "الوقت المقدر %{min_time}–%{max_time}",
+        "default_description": "يتم الشحن خلال يوم عمل واحد",
+        "unbranded_default_description": "جاهز للشحن",
+        "unbranded_description_same_day": "يتم الشحن في نفس يوم العمل",
+        "unbranded_description_with_fulfillment_days": {
+          "one": "يتم الشحن في يوم العمل التالي",
+          "other": "يتم الشحن خلال %{count} يوم عمل"
+        },
+        "unbranded_description_with_fulfillment_weeks": {
+          "one": "يتم الشحن خلال أسبوع واحد (عدد محدد).",
+          "other": "يتم الشحن خلال %{count} أسبوعًا"
+        },
+        "shipping_line_phone_label": "رقم الهاتف المحمول (مطلوب)",
+        "shipping_line_phone": "قد يستخدم مندوب التوصيل هذا الرقم للاتصال بك.",
+        "shipping_line_delivery_phone_label": "رقم الهاتف المحمول",
+        "shipping_line_delivery_phone": "قد يتم التواصل معك لإطلاعك على آخر المستجدات المتعلقة بتسليم طلبك.",
+        "optional_shipping_line_delivery_instructions_label": "تعليمات التوصيل (اختياري)",
+        "shipping_line_delivery_instructions": "أدخل المعلومات الضرورية مثل رموز الأبواب أو تعليمات التسليم.",
+        "other_method": {
+          "zero": "لا توجد طرق أخرى متاحة",
+          "one": "تتوفر طريقة أخرى بنسبة 1% في",
+          "other": "تتوفر طرق أخرى تبدأ من %{count}"
+        },
+        "shipping_rate_discounted_amount": "كان: %{original_amount}. الآن: %{amount}",
+        "local_delivery": "خدمة التوصيل المحلية",
+        "prime_not_available": {
+          "default": "خدمة التوصيل السريع غير متاحة لطلبك. تم تحديث خيارات الشحن الخاصة بك."
+        }
       },
       "localized_fields": {
         "additional_information": {
@@ -2432,13 +2566,92 @@
       "item_added": "تمت إضافة المنتج إلى سلة التسوق الخاصة بك"
     },
     "share": {
-      "close": "إغلاق المشاركة"
+      "close": "إغلاق المشاركة",
+      "copy_to_clipboard": "نسخ الوصلة",
+      "share_url": "وصلة",
+      "success_message": "تم نسخ الرابط إلى الحافظة"
+    },
+    "slider": {
+      "of": "ل",
+      "next_slide": "انزلق إلى اليمين",
+      "previous_slide": "انزلق لليسار",
+      "name": "شريط التمرير"
     }
   },
   "products": {
     "product": {
       "duties_and_taxes_included": "الرسوم والضرائب مشمولة.",
-      "shipping_policy_html": "يتم احتساب <a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">تكلفة الشحن</a> عند إتمام عملية الشراء."
+      "shipping_policy_html": "يتم احتساب <a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">تكلفة الشحن</a> عند إتمام عملية الشراء.",
+      "add_to_cart": "أضف إلى السلة",
+      "choose_options": "اختر الخيارات",
+      "choose_product_options": "اختر الخيارات لـ {{ product_name }}",
+      "description": "وصف",
+      "inventory_in_stock": "في الأوراق المالية",
+      "inventory_in_stock_show_count": "{{ quantity }} متوفر في المخزون",
+      "inventory_low_stock": "مخزون منخفض",
+      "inventory_low_stock_show_count": "الكمية المتبقية: {{ quantity }}",
+      "inventory_out_of_stock": "إنتهى من المخزن",
+      "inventory_out_of_stock_continue_selling": "في الأوراق المالية",
+      "sku": "رمز المنتج",
+      "on_sale": "أُوكَازيُون",
+      "product_variants": "أنواع المنتجات",
+      "media": {
+        "gallery_viewer": "عارض الصور",
+        "load_image": "قم بتحميل الصورة {{ index }} في عرض المعرض",
+        "load_model": "قم بتحميل النموذج ثلاثي الأبعاد {{ index }} في عرض المعرض",
+        "load_video": "تشغيل الفيديو {{ index }} في عرض المعرض",
+        "image_available": "الصورة {{ index }} متاحة الآن في عرض المعرض",
+        "open_media": "افتح الوسائط {{ index }} في نافذة منبثقة",
+        "play_model": "تشغيل عارض ثلاثي الأبعاد",
+        "play_video": "تشغيل الفيديو"
+      },
+      "quantity": {
+        "label": "كمية",
+        "input_label": "الكمية المطلوبة لـ {{ product }}",
+        "increase": "زيادة الكمية لـ {{ product }}",
+        "decrease": "خفض كمية {{ product }}",
+        "minimum_of": "الحد الأدنى لـ {{ quantity }}",
+        "maximum_of": "الحد الأقصى لـ {{ quantity }}",
+        "multiples_of": "زيادات من {{ quantity }}",
+        "min_of": "الحد الأدنى {{ quantity }}",
+        "max_of": "الحد الأقصى {{ quantity }}",
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> في سلة التسوق",
+        "in_cart_aria_label": "الكمية ( {{ quantity }} في سلة التسوق)",
+        "note": "عرض قواعد الكمية"
+      },
+      "volume_pricing": {
+        "title": "التسعير حسب الكمية",
+        "note": "أسعار خاصة للكميات الكبيرة",
+        "minimum": "{{ quantity }} +",
+        "price_at_each_html": "بسعر {{ price }} / للوحدة"
+      },
+      "pickup_availability": {
+        "view_store_info": "عرض معلومات المتجر",
+        "check_other_stores": "تحقق من التوفر في المتاجر الأخرى",
+        "pick_up_available": "الاستلام متاح",
+        "pick_up_available_at_html": "الاستلام متاح في <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "الاستلام غير متاح حاليًا في <span class=\"color-foreground\">{{ location_name }}</span>",
+        "unavailable": "تعذر تحميل معلومات توفر الاستلام",
+        "refresh": "ينعش"
+      },
+      "price": {
+        "from_price_html": "ابتداءً من {{ price }}",
+        "regular_price": "السعر العادي",
+        "sale_price": "سعر البيع",
+        "unit_price": "سعر الوحدة"
+      },
+      "share": "شارك هذا المنتج",
+      "sold_out": "نفذ",
+      "unavailable": "غير متاح",
+      "vendor": "بائع",
+      "value_unavailable": "{{ option_value }} - غير متوفر",
+      "variant_sold_out_or_unavailable": "نفدت الكمية أو غير متوفرة",
+      "video_exit_message": "{{ title }} يفتح فيديو ملء الشاشة في نفس النافذة.",
+      "view_full_details": "عرض التفاصيل الكاملة",
+      "xr_button": "عرض في مساحتك",
+      "xr_button_label": "اعرض في مساحتك، ثم حمّل العنصر في نافذة الواقع المعزز",
+      "taxes_included": "الضرائب مشمولة.",
+      "duties_included": "الواجبات المشمولة."
     },
     "modal": {
       "label": "معرض الوسائط"
@@ -2531,5 +2744,52 @@
     "search": "يبحث",
     "popular_countries_regions": "الدول/المناطق الشهيرة",
     "country_results_count": "تم العثور على {{ count }} دولة/منطقة"
+  },
+  "newsletter": {
+    "label": "بريد إلكتروني",
+    "success": "شكراً لاشتراكك",
+    "button_label": "يشترك"
+  },
+  "accessibility": {
+    "skip_to_text": "انتقل إلى المحتوى",
+    "skip_to_product_info": "انتقل إلى معلومات المنتج",
+    "close": "يغلق",
+    "unit_price_separator": "لكل",
+    "vendor": "بائع:",
+    "error": "خطأ",
+    "refresh_page": "يؤدي اختيار أحد الخيارات إلى تحديث الصفحة بالكامل.",
+    "link_messages": {
+      "new_window": "يفتح في نافذة جديدة.",
+      "external": "يفتح موقعًا إلكترونيًا خارجيًا."
+    },
+    "loading": "تحميل...",
+    "total_reviews": "إجمالي التقييمات",
+    "star_reviews_info": "{{ rating_value }} من أصل {{ rating_max }} نجمة",
+    "collapsible_content_title": "محتوى قابل للطي",
+    "complementary_products": "منتجات تكميلية"
+  },
+  "blogs": {
+    "article": {
+      "blog": "مدونة",
+      "read_more_title": "اقرأ المزيد: {{ title }}",
+      "comments": {
+        "one": "{{ count }} تعليق",
+        "other": "{{ count }} تعليقات"
+      },
+      "moderated": "يرجى ملاحظة أن التعليقات تحتاج إلى الموافقة قبل نشرها.",
+      "comment_form_title": "اترك تعليقًا",
+      "name": "اسم",
+      "email": "بريد إلكتروني",
+      "message": "تعليق",
+      "post": "أضف تعليقًا",
+      "back_to_blog": "العودة إلى المدونة",
+      "share": "شارك هذا المقال",
+      "success": "تم نشر تعليقك بنجاح! شكرًا لك!",
+      "success_moderated": "تم نشر تعليقك بنجاح. سنقوم بنشره بعد قليل، حيث أن مدونتنا تخضع للمراجعة."
+    }
+  },
+  "onboarding": {
+    "product_title": "مثال على عنوان المنتج",
+    "collection_title": "اسم مجموعتك"
   }
 }
