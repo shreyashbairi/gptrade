@@ -247,7 +247,25 @@
         "continue_to_payment_plans_button_label": "انتقل إلى خطط الدفع",
         "back_button_label": "يعود",
         "choose_delivery_strategy": "اختر طريقة التوصيل",
-        "autocomplete_zero_item": "لا توجد منتجات متاحة"
+        "autocomplete_zero_item": "لا توجد منتجات متاحة",
+        "dates": {
+          "weekdays_abbreviation": {
+            "monday": "شهر",
+            "tuesday": "تو",
+            "wednesday": "نحن",
+            "thursday": "ذ",
+            "friday": "الأب",
+            "saturday": "سا",
+            "sunday": "سو"
+          },
+          "months": {
+            "march": "يمشي",
+            "april": "أبريل",
+            "may": "يمكن",
+            "june": "يونيو",
+            "july": "يوليو"
+          }
+        }
       },
       "order_summary": {
         "subtotal_label": "المجموع الفرعي",
@@ -474,7 +492,8 @@
         "customer_does_not_meet_discount_requirements_notice": "رمز الخصم <strong style=\"text-transform:uppercase\">%{code}</strong> غير متاح لك حاليًا",
         "eligible_customer_missing_notice": "يتطلب رمز الخصم <strong style=\"text-transform:uppercase\">%{code}</strong> عميلًا مؤهلًا",
         "shipping_information_does_not_meet_discount_requirements_notice": "رمز الخصم <strong style=\"text-transform:uppercase\">%{code}</strong> غير متوفر لعنوان الشحن الخاص بك",
-        "customer_already_used_once_per_customer_discount_notice": "تم استخدام رمز الخصم <strong style=\"text-transform:uppercase\">%{code}</strong> بالفعل"
+        "customer_already_used_once_per_customer_discount_notice": "تم استخدام رمز الخصم <strong style=\"text-transform:uppercase\">%{code}</strong> بالفعل",
+        "price_label": "سعر"
       },
       "processing": {
         "remote_shops_payments_processing": "معالجة المدفوعات",
@@ -832,7 +851,10 @@
         "ready_for_delivery_title": "طلبك جاهز للتسليم",
         "ready_for_delivery_description": "لقد جهزنا طلبك.",
         "order_updates_title": "تحديثات الطلبات",
-        "shop_phone_description": "ستتلقى رسالة نصية تحتوي على رابط لتطبيق المتجر لمساعدتك في تتبع طلبك."
+        "shop_phone_description": "ستتلقى رسالة نصية تحتوي على رابط لتطبيق المتجر لمساعدتك في تتبع طلبك.",
+        "announcement": {
+          "close": "يغلق"
+        }
       },
       "payment": {
         "gift_card_wrapper": {
@@ -1062,7 +1084,27 @@
         "card_verification_value_explanation": "رمز الأمان المكون من 3 أرقام موجود عادةً على ظهر البطاقة. أما بطاقات أمريكان إكسبريس، فيحتوي رمزها على 4 أرقام موجود على وجهها.",
         "card_verification_value_explanation_amex": "رمز أمان مكون من 4 أرقام موجود على وجه بطاقتك",
         "card_verification_value_explanation_other": "رمز أمان مكون من 3 أرقام موجود على ظهر بطاقتك",
-        "card_start_label": "تاريخ الإصدار (شهر / سنة)"
+        "card_start_label": "تاريخ الإصدار (شهر / سنة)",
+        "clear": "واضح",
+        "preview_not_available": {
+          "button": "نعم"
+        },
+        "saved_credit_card_actions": {
+          "edit": "يحرر"
+        },
+        "saved_credit_cards_modal": {
+          "done": "منتهي"
+        },
+        "add_credit_card_modal": {
+          "save": "يحفظ"
+        },
+        "edit_credit_card_modal": {
+          "done": "منتهي"
+        },
+        "order_edit_banner_items_added": {
+          "one": "تمت الإضافة"
+        },
+        "order_edit_banner_single_item_added": "تمت الإضافة"
       },
       "billing": {
         "billing_address_title": "مشروع قانون ل",
@@ -1227,7 +1269,13 @@
         "different_shipping_address_text": "استخدم عنوانًا لمرة واحدة لهذا الطلب",
         "change_company_location_link_label": "تغيير موقع الشركة",
         "change_location_link_label": "تغيير الموقع",
-        "ship_to_company": "الشحن إلى {{companyName}}"
+        "ship_to_company": "الشحن إلى {{companyName}}",
+        "email_label": "بريد إلكتروني",
+        "email_placeholder": "بريد إلكتروني",
+        "city_label": "مدينة",
+        "state_label": "ولاية",
+        "state_placeholder": "ولاية",
+        "phone_label": "هاتف"
       },
       "delivery_options": {
         "free_total_label": "حر",
@@ -1358,7 +1406,8 @@
           "description": "هذه المنتجات لم تعد متوفرة وتمت إزالتها من سلة التسوق الخاصة بك.",
           "items_unavailable": "بعض المنتجات لم تعد متوفرة وتمت إزالتها من سلة التسوق الخاصة بك."
         },
-        "out_of_stock_in_context_label": "هذا المنتج غير متوفر في بلدك/منطقتك."
+        "out_of_stock_in_context_label": "هذا المنتج غير متوفر في بلدك/منطقتك.",
+        "price_column_header": "سعر"
       },
       "store_credit_errors": {
         "generic_error": "حدثت مشكلة في رصيدك في المتجر. حاول مرة أخرى أو أعد تحميل الصفحة."
@@ -1699,6 +1748,112 @@
           },
           "label": "لا يوجد توصيل"
         }
+      },
+      "alternative_payment_method_banner": {
+        "or": "أو"
+      },
+      "post_purchase": {
+        "components": {
+          "close": "يغلق"
+        }
+      },
+      "review": {
+        "item_header": {
+          "value": "قيمة"
+        }
+      },
+      "order_payment_collection": {
+        "changes_summary": {
+          "added": {
+            "one": "تمت الإضافة"
+          }
+        }
+      },
+      "tips": {
+        "no_tip_label": "لا أحد"
+      },
+      "subscriptions": {
+        "recurring_total_intervals": {
+          "day": {
+            "one": "يوم"
+          },
+          "week": {
+            "one": "أسبوع"
+          },
+          "month": {
+            "one": "شهر"
+          },
+          "year": {
+            "one": "سنة"
+          }
+        }
+      },
+      "throttle": {
+        "title": "طابور"
+      },
+      "pickup_point": {
+        "or": "أو",
+        "selector_tab_map": "رسم خريطة",
+        "selector_tab_list": "قائمة"
+      },
+      "notice_banner": {
+        "all_violations_email_link": "بريد إلكتروني"
+      },
+      "local_pickup": {
+        "or": "أو"
+      },
+      "units": {
+        "milligram": "ملغ",
+        "kilogram": "كيلوغرام",
+        "milliliter": "مل",
+        "cubic_meter": "م³",
+        "millimeter": "مم",
+        "centimeter": "سم",
+        "square_meter": "م²",
+        "ounce": "أونصة",
+        "pound": "رطل",
+        "fluid_ounce": "أونصة سائلة",
+        "pint": "نقطة",
+        "quart": "كيو تي",
+        "gallon": "غال",
+        "inch": "في",
+        "foot": "قدم",
+        "yard": "يارد",
+        "square_foot": "قدم مربع",
+        "item": "غرض"
+      }
+    },
+    "pagination": {
+      "next": "التالي"
+    },
+    "feed": {
+      "more": "أكثر"
+    },
+    "attributes": {
+      "email": "بريد إلكتروني",
+      "body": "جسم"
+    },
+    "addresses": {
+      "state": "ولاية"
+    },
+    "errors": {
+      "shop_404": {
+        "owner_ctas": {
+          "admin_link_text": "مسؤل"
+        }
+      }
+    },
+    "notices": {
+      "order": {
+        "financial_status": {
+          "paid": "مدفوع"
+        }
+      }
+    },
+    "filters": {
+      "boolean": {
+        "true_label": "نعم",
+        "false_label": "لا"
       }
     }
   },
@@ -2000,7 +2155,21 @@
         },
         "show_order_actions_accessibility_label": "عرض إجراءات الطلب للطلب {{name}}",
         "view_order": "عرض الطلب",
-        "view_order_accessibility_label": "عرض الطلب {{orderName}}"
+        "view_order_accessibility_label": "عرض الطلب {{orderName}}",
+        "carousel": {
+          "next": "التالي"
+        },
+        "pagination": {
+          "next": "التالي",
+          "previous": "السابق"
+        },
+        "payment_status": {
+          "list_view": {
+            "paid": "مدفوع",
+            "due_without_date": "حق"
+          }
+        },
+        "sort_title": "نوع"
       },
       "order_status": {
         "attempted_delivery_label": "محاولة تسليم",
@@ -2121,7 +2290,12 @@
           "hide_events_accessibility_label": "إخفاء تفاصيل طلب المسودة"
         },
         "subtitle": "تم الإرسال {{date}}",
-        "title": "اطلب {{name}}"
+        "title": "اطلب {{name}}",
+        "payment_status": {
+          "paid": {
+            "title": "مدفوع"
+          }
+        }
       },
       "payment_methods": {
         "payment_delete": {
@@ -2147,6 +2321,13 @@
         "modal_po_number_input_max_length_error": "يبلغ الحد الأقصى لعدد الأحرف في أرقام أوامر الشراء {{maxLength}} حرفًا.",
         "save": "يحفظ",
         "title": "رقم أمر الشراء {{poNumber}}"
+      },
+      "locations": {
+        "contact_name": "اسم",
+        "own_role_contact_name": "أنت",
+        "multiple_tax_exemptions_and": "و",
+        "taxes_none": "لا أحد",
+        "tax_exemption_not_applicable": "غير متوفر"
       }
     },
     "errors": {
@@ -2527,7 +2708,18 @@
       "adjusted_total": "المجموع المعدل",
       "due_on_date": "تاريخ الاستحقاق {{date}}",
       "due_on_fulfillment": "مستحق الدفع عند الإنجاز",
-      "due_on_receipt": "مستحق الدفع عند الاستلام"
+      "due_on_receipt": "مستحق الدفع عند الاستلام",
+      "view_controls": {
+        "list": "قائمة"
+      },
+      "no_data": "لا أحد",
+      "not_applicable": "غير متوفر",
+      "paid_amount": "مدفوع",
+      "payment": {
+        "emv_details": {
+          "aid": "يساعد:"
+        }
+      }
     },
     "addresses": {
       "add_button": "إضافة عنوان",
@@ -2539,7 +2731,23 @@
       "no_addresses_banner": "لم تتم إضافة أي عناوين",
       "address_deleted_notification": "تم حذف العنوان",
       "cancel_adding_address_accessibility_label": "إلغاء إضافة العنوان",
-      "cancel_deletion_button": "يلغي"
+      "cancel_deletion_button": "يلغي",
+      "edit_button": "يحرر"
+    },
+    "account_information": {
+      "profile_card": {
+        "edit": "يحرر",
+        "save": "يحفظ"
+      },
+      "add_button": "يضيف"
+    },
+    "address_form": {
+      "save": "يحفظ"
+    },
+    "account_menu": {
+      "signed_out_state": {
+        "alternate_divider": "أو"
+      }
     }
   },
   "customer": {
