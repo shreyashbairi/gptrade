@@ -563,6 +563,9 @@
       "day_thursday": "Thursday",
       "day_friday": "Friday",
       "day_saturday": "Saturday"
+    },
+    "banner": {
+      "shop_full_catalog": "Shop Full Catalog"
     }
   }
 }

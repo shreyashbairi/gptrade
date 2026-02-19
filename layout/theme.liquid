@@ -426,6 +426,44 @@
       </script>
     {%- endif -%}
 
+    {%- if request.locale.root_url != '' -%}
+      <script>
+        (function() {
+          var localePrefix = {{ request.locale.root_url | json }};
+
+          function prefixLink(a) {
+            var href = a.getAttribute('href');
+            if (!href) return;
+            if (href.charAt(0) === '/' && href.indexOf(localePrefix) !== 0) {
+              a.setAttribute('href', localePrefix + href);
+            }
+          }
+
+          function prefixAllLinks(root) {
+            var links = (root || document).querySelectorAll('.rte a[href^="/"], .collection__description a[href^="/"], .collection-hero__description a[href^="/"], .product__description a[href^="/"], .accordion__content a[href^="/"]');
+            for (var i = 0; i < links.length; i++) {
+              prefixLink(links[i]);
+            }
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() { prefixAllLinks(); });
+          } else {
+            prefixAllLinks();
+          }
+
+          var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(m) {
+              m.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1) prefixAllLinks(node);
+              });
+            });
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+        })();
+      </script>
+    {%- endif -%}
+
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}

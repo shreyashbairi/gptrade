@@ -4142,6 +4142,9 @@
       "day_thursday": "الخميس",
       "day_friday": "الجمعة",
       "day_saturday": "السبت"
+    },
+    "banner": {
+      "shop_full_catalog": "تسوّق الكتالوج الكامل"
     }
   }
 }
