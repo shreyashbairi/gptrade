@@ -263,8 +263,21 @@
             "april": "أبريل",
             "may": "يمكن",
             "june": "يونيو",
-            "july": "يوليو"
+            "july": "يوليو",
+            "january": "يناير",
+            "august": "أغسطس",
+            "october": "أكتوبر"
+          },
+          "weekdays": {
+            "monday": "الاثنين",
+            "tuesday": "يوم الثلاثاء",
+            "friday": "جمعة",
+            "sunday": "الأحد"
           }
+        },
+        "submit": "يُقدِّم",
+        "sheet": {
+          "expand": "يوسع"
         }
       },
       "order_summary": {
@@ -853,7 +866,8 @@
         "order_updates_title": "تحديثات الطلبات",
         "shop_phone_description": "ستتلقى رسالة نصية تحتوي على رابط لتطبيق المتجر لمساعدتك في تتبع طلبك.",
         "announcement": {
-          "close": "يغلق"
+          "close": "يغلق",
+          "expand": "يوسع"
         }
       },
       "payment": {
@@ -1090,21 +1104,42 @@
           "button": "نعم"
         },
         "saved_credit_card_actions": {
-          "edit": "يحرر"
+          "edit": "يحرر",
+          "delete": "يمسح"
         },
         "saved_credit_cards_modal": {
-          "done": "منتهي"
+          "done": "منتهي",
+          "cancel": "يلغي"
         },
         "add_credit_card_modal": {
-          "save": "يحفظ"
+          "save": "يحفظ",
+          "cancel": "يلغي"
         },
         "edit_credit_card_modal": {
-          "done": "منتهي"
+          "done": "منتهي",
+          "cancel": "يلغي",
+          "fields": {
+            "billing": "مشروع قانون ل"
+          }
         },
         "order_edit_banner_items_added": {
           "one": "تمت الإضافة"
         },
-        "order_edit_banner_single_item_added": "تمت الإضافة"
+        "order_edit_banner_single_item_added": "تمت الإضافة",
+        "pending_payment": {
+          "multibanco": {
+            "entity": "كيان",
+            "amount": "كمية"
+          }
+        },
+        "delete_credit_card_modal": {
+          "cancel": "يلغي",
+          "delete": "يمسح"
+        },
+        "order_edit_banner_items_removed": {
+          "in_full": "تمت إزالته"
+        },
+        "order_edit_banner_single_item_removed": "تمت إزالته"
       },
       "billing": {
         "billing_address_title": "مشروع قانون ل",
@@ -1275,7 +1310,18 @@
         "city_label": "مدينة",
         "state_label": "ولاية",
         "state_placeholder": "ولاية",
-        "phone_label": "هاتف"
+        "phone_label": "هاتف",
+        "address_title": "عنوان",
+        "contact_method_title": "اتصال",
+        "company_label": "شركة",
+        "address1_label": "عنوان",
+        "suburb_label": "ضاحية",
+        "county_label": "مقاطعة",
+        "county_placeholder": "مقاطعة",
+        "region_label": "منطقة",
+        "region_placeholder": "منطقة",
+        "emirate_label": "إمارة",
+        "emirate_placeholder": "إمارة"
       },
       "delivery_options": {
         "free_total_label": "حر",
@@ -1754,23 +1800,36 @@
       },
       "post_purchase": {
         "components": {
-          "close": "يغلق"
+          "close": "يغلق",
+          "submit": "يُقدِّم"
         }
       },
       "review": {
         "item_header": {
-          "value": "قيمة"
+          "value": "قيمة",
+          "section": "قسم"
+        },
+        "title": "مراجعة",
+        "blocks": {
+          "contact_method_title": "اتصال",
+          "billing_address_title": "الفواتير",
+          "shipping_address_title": "سافر على متن سفينة لِـ",
+          "change_link_label": "يتغير"
         }
       },
       "order_payment_collection": {
         "changes_summary": {
           "added": {
             "one": "تمت الإضافة"
-          }
-        }
+          },
+          "removed": "تمت إزالته"
+        },
+        "pay_now": "ادفع الآن"
       },
       "tips": {
-        "no_tip_label": "لا أحد"
+        "no_tip_label": "لا أحد",
+        "title": "أضف بقشيشًا",
+        "add_tip": "أضف بقشيشًا"
       },
       "subscriptions": {
         "recurring_total_intervals": {
@@ -1794,13 +1853,18 @@
       "pickup_point": {
         "or": "أو",
         "selector_tab_map": "رسم خريطة",
-        "selector_tab_list": "قائمة"
+        "selector_tab_list": "قائمة",
+        "location_is_currently_closed": "مغلق",
+        "search_button": "يبحث",
+        "address_label": "عنوان"
       },
       "notice_banner": {
         "all_violations_email_link": "بريد إلكتروني"
       },
       "local_pickup": {
-        "or": "أو"
+        "or": "أو",
+        "location_address_search_label": "عنوان",
+        "cancel": "يلغي"
       },
       "units": {
         "milligram": "ملغ",
@@ -1821,6 +1885,27 @@
         "yard": "يارد",
         "square_foot": "قدم مربع",
         "item": "غرض"
+      },
+      "vaulted": {
+        "change_button": "يتغير"
+      },
+      "shop_policies": {
+        "policy_label": "سياسة",
+        "contact_information": "اتصال",
+        "cookie_preferences": "ملفات تعريف الارتباط"
+      },
+      "marketplaces": {
+        "legal_notice": {
+          "legal_text": "مراجعة"
+        }
+      },
+      "clipboard": {
+        "copied": "تم النسخ"
+      },
+      "wallets": {
+        "scrim": {
+          "cancel": "يلغي"
+        }
       }
     },
     "pagination": {
@@ -1831,10 +1916,13 @@
     },
     "attributes": {
       "email": "بريد إلكتروني",
-      "body": "جسم"
+      "body": "جسم",
+      "signature": "عنوان"
     },
     "addresses": {
-      "state": "ولاية"
+      "state": "ولاية",
+      "region": "منطقة",
+      "county": "مقاطعة"
     },
     "errors": {
       "shop_404": {
@@ -1846,7 +1934,15 @@
     "notices": {
       "order": {
         "financial_status": {
-          "paid": "مدفوع"
+          "paid": "مدفوع",
+          "unpaid": "بدون أجر",
+          "voided": "باطل"
+        },
+        "transaction_status": {
+          "error": "خطأ"
+        },
+        "cancel_reason": {
+          "other": "آخر"
         }
       }
     },
@@ -1855,6 +1951,15 @@
         "true_label": "نعم",
         "false_label": "لا"
       }
+    },
+    "page_titles": {
+      "search": "يبحث"
+    },
+    "challenge": {
+      "submit_button_text": "يُقدِّم"
+    },
+    "checkpoint": {
+      "submit_button_text": "يُقدِّم"
     }
   },
   "customer_accounts": {
@@ -2169,7 +2274,11 @@
             "due_without_date": "حق"
           }
         },
-        "sort_title": "نوع"
+        "sort_title": "نوع",
+        "column_headers": {
+          "order": "طلب",
+          "total": "المجموع"
+        }
       },
       "order_status": {
         "attempted_delivery_label": "محاولة تسليم",
@@ -2280,7 +2389,9 @@
             "eligible_to_claim_shop_cash_description": "نظراً لتأخر وصول طلبك، يحق لك المطالبة {{amount}} نقداً من المتجر."
           }
         }
-      }
+      },
+      "list_title": "طلبات",
+      "manage": "يدير"
     },
     "B2B": {
       "draft_order_details": {
@@ -2327,7 +2438,17 @@
         "own_role_contact_name": "أنت",
         "multiple_tax_exemptions_and": "و",
         "taxes_none": "لا أحد",
-        "tax_exemption_not_applicable": "غير متوفر"
+        "tax_exemption_not_applicable": "غير متوفر",
+        "contact_email": "بريد إلكتروني",
+        "contact_list_title": "الناس",
+        "tax_id": "رقم التعريف الضريبي",
+        "tax_exemptions_modal_close": "يغلق"
+      },
+      "location_selection": {
+        "selection_cancel_button": "يلغي"
+      },
+      "orders": {
+        "order_list_column_headers_status": "حالة"
       }
     },
     "errors": {
@@ -2717,7 +2838,11 @@
       "paid_amount": "مدفوع",
       "payment": {
         "emv_details": {
-          "aid": "يساعد:"
+          "aid": "يساعد:",
+          "auth": "المصادقة:"
+        },
+        "payment_type": {
+          "manual": "يدوي"
         }
       }
     },
@@ -2732,22 +2857,46 @@
       "address_deleted_notification": "تم حذف العنوان",
       "cancel_adding_address_accessibility_label": "إلغاء إضافة العنوان",
       "cancel_deletion_button": "يلغي",
-      "edit_button": "يحرر"
+      "edit_button": "يحرر",
+      "delete_button": "يمسح"
     },
     "account_information": {
       "profile_card": {
         "edit": "يحرر",
-        "save": "يحفظ"
+        "save": "يحفظ",
+        "cancel": "يلغي",
+        "email": "بريد إلكتروني"
       },
-      "add_button": "يضيف"
+      "add_button": "يضيف",
+      "verify_new_email_modal": {
+        "verify_button": "يؤكد",
+        "cancel_button": "يلغي"
+      }
     },
     "address_form": {
-      "save": "يحفظ"
+      "save": "يحفظ",
+      "cancel": "يلغي"
     },
     "account_menu": {
       "signed_out_state": {
-        "alternate_divider": "أو"
+        "alternate_divider": "أو",
+        "email_field_label": "بريد إلكتروني",
+        "orders_button": "طلبات"
+      },
+      "signed_in_state": {
+        "orders_button": "طلبات"
+      },
+      "location_picker": {
+        "search_field_placeholder": "يبحث"
       }
+    },
+    "navigation_and_structure": {
+      "delete_confirmation": {
+        "cancel": "يلغي",
+        "delete": "يمسح"
+      },
+      "orders_link_label": "طلبات",
+      "search": "يبحث"
     }
   },
   "customer": {
@@ -2787,7 +2936,8 @@
       "tracking_company": "الناقل",
       "tracking_number": "عدد تتبع",
       "subtotal": "المجموع الفرعي",
-      "total_duties": "الواجبات"
+      "total_duties": "الواجبات",
+      "price": "سعر"
     },
     "orders": {
       "title": "سجل الطلبات",
@@ -2930,7 +3080,8 @@
         "product": "منتج",
         "total": "المجموع",
         "quantity": "كمية",
-        "image": "صورة المنتج"
+        "image": "صورة المنتج",
+        "price": "سعر"
       },
       "update": "تحديث",
       "login": {
