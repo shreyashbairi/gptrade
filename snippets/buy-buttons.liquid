@@ -88,17 +88,15 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                Add to cart - upto 10% off!
+                {{ 'custom.product.add_to_cart_discount' | t }}
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}
           </button>
-          <span class="bundle-help-icon" aria-label="Discount info">
+          <span class="bundle-help-icon" aria-label="{{ 'custom.product.discount_info_label' | t }}">
             ?
             <span class="bundle-help-tooltip">
-              1. You get 5% discount just for ordering from the website!<br>
-              2. You get an additional 5% discount for Registering and logging in so do it now!
-              Discounts are applied at checkout.
+              {{ 'custom.product.discount_tooltip_html' | t }}
             </span>
           </span>
           {%- if product.metafields.custom.bundle_link.value != blank -%}
@@ -107,7 +105,7 @@
               class="product-form__submit button button--full-width button--secondary"
               style="text-decoration: none;"
             >
-              <span>Buy as 3x bundle- 30% Off!</span>
+              <span>{{ 'custom.product.buy_bundle' | t }}</span>
             </a>
           {%- endif -%}
           {%- if product.metafields.custom.amazon_link != blank -%}
@@ -118,7 +116,7 @@
               class="product-form__submit button button--full-width button--secondary"
               style="text-decoration: none;"
             >
-              <span style="display: inline-flex; align-items: center; gap: 0.5rem;">Buy it on <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);"></span>
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem;">{{ 'custom.product.buy_on_amazon' | t }} <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);"></span>
             </a>
           {%- endif -%}
           {%- if show_dynamic_checkout -%}
@@ -147,13 +145,21 @@
       <span class="svg-wrapper" style="flex-shrink: 0; width: 20px; height: 20px;">
         {{ 'icon-truck.svg' | inline_asset_content }}
       </span>
-      <span>Order now to get it by <strong class="delivery-date"></strong></span>
+      <span>{{ 'custom.product.delivery_estimate' | t }} <strong class="delivery-date"></strong></span>
     </div>
     <script>
       (function() {
         var d = new Date();
         d.setDate(d.getDate() + 7);
-        var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        var days = [
+          {{ 'custom.product.day_sunday' | t | json }},
+          {{ 'custom.product.day_monday' | t | json }},
+          {{ 'custom.product.day_tuesday' | t | json }},
+          {{ 'custom.product.day_wednesday' | t | json }},
+          {{ 'custom.product.day_thursday' | t | json }},
+          {{ 'custom.product.day_friday' | t | json }},
+          {{ 'custom.product.day_saturday' | t | json }}
+        ];
         var dd = String(d.getDate()).padStart(2, '0');
         var mm = String(d.getMonth() + 1).padStart(2, '0');
         var yy = String(d.getFullYear()).slice(-2);

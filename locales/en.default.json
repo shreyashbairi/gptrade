@@ -548,6 +548,21 @@
       "member_discount_applied": "Your 5% member discount applies at checkout",
       "register_login_discount_html": "<a href=\"/account/register\" style=\"color: #D4A853; font-weight: 600; text-decoration: underline;\">Register</a> or <a href=\"/account/login\" style=\"color: #D4A853; font-weight: 600; text-decoration: underline;\">Log in</a> to get <strong>5% off</strong> your order",
       "tax_included_note": "(5% Tax incl.)"
+    },
+    "product": {
+      "add_to_cart_discount": "Add to cart - upto 10% off!",
+      "buy_bundle": "Buy as 3x bundle- 30% Off!",
+      "buy_on_amazon": "Buy it on",
+      "discount_info_label": "Discount info",
+      "discount_tooltip_html": "1. You get 5% discount just for ordering from the website!<br>2. You get an additional 5% discount for Registering and logging in so do it now! Discounts are applied at checkout.",
+      "delivery_estimate": "Order now to get it by",
+      "day_sunday": "Sunday",
+      "day_monday": "Monday",
+      "day_tuesday": "Tuesday",
+      "day_wednesday": "Wednesday",
+      "day_thursday": "Thursday",
+      "day_friday": "Friday",
+      "day_saturday": "Saturday"
     }
   }
 }

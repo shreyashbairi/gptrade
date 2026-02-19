@@ -379,6 +379,53 @@
       };
     </script>
 
+    {%- if request.locale.iso_code == 'ar' -%}
+      <script>
+        (function() {
+          var easternArabic = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
+
+          function toEasternArabic(str) {
+            return String(str).replace(/\d/g, function(d) { return easternArabic[+d]; });
+          }
+
+          function convertNode(node) {
+            if (node.nodeType === 3) {
+              var converted = toEasternArabic(node.textContent);
+              if (converted !== node.textContent) node.textContent = converted;
+            } else if (node.nodeType === 1 && !node.closest('script, style, textarea, input, select, [data-no-arabic-numerals]')) {
+              for (var i = 0; i < node.childNodes.length; i++) {
+                convertNode(node.childNodes[i]);
+              }
+              if (node.tagName === 'INPUT' && (node.type === 'text' || node.type === 'number' || node.type === 'tel')) {
+                node.value = toEasternArabic(node.value);
+              }
+            }
+          }
+
+          function convertAll() {
+            convertNode(document.body);
+          }
+
+          window.toEasternArabic = toEasternArabic;
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', convertAll);
+          } else {
+            convertAll();
+          }
+
+          var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(m) {
+              m.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1 || node.nodeType === 3) convertNode(node);
+              });
+            });
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+        })();
+      </script>
+    {%- endif -%}
+
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}

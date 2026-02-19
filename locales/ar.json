@@ -4036,5 +4036,33 @@
   "onboarding": {
     "product_title": "مثال على عنوان المنتج",
     "collection_title": "اسم مجموعتك"
+  },
+  "custom": {
+    "scroll_nav": {
+      "back_to_top": "العودة للأعلى",
+      "scroll_to_bottom": "انتقل للأسفل"
+    },
+    "cart": {
+      "free_shipping_unlocked": "لقد حصلت على شحن مجاني!",
+      "free_shipping_remaining_html": "أنت على بعد {{ amount }} من الشحن المجاني!",
+      "member_discount_applied": "يتم تطبيق خصم 5% للأعضاء عند الدفع",
+      "register_login_discount_html": "<a href=\"/account/register\" style=\"color: #D4A853; font-weight: 600; text-decoration: underline;\">سجّل</a> أو <a href=\"/account/login\" style=\"color: #D4A853; font-weight: 600; text-decoration: underline;\">سجّل الدخول</a> للحصول على <strong>خصم 5%</strong> على طلبك",
+      "tax_included_note": "(شامل الضريبة 5%)"
+    },
+    "product": {
+      "add_to_cart_discount": "أضف إلى السلة - خصم حتى 10%!",
+      "buy_bundle": "اشترِ حزمة 3 قطع - خصم 30%!",
+      "buy_on_amazon": "اشترِ من",
+      "discount_info_label": "معلومات الخصم",
+      "discount_tooltip_html": "1. تحصل على خصم 5% عند الطلب من الموقع!<br>2. تحصل على خصم إضافي 5% عند التسجيل وتسجيل الدخول، سجّل الآن! يتم تطبيق الخصومات عند الدفع.",
+      "delivery_estimate": "اطلب الآن للحصول عليه بحلول",
+      "day_sunday": "الأحد",
+      "day_monday": "الاثنين",
+      "day_tuesday": "الثلاثاء",
+      "day_wednesday": "الأربعاء",
+      "day_thursday": "الخميس",
+      "day_friday": "الجمعة",
+      "day_saturday": "السبت"
+    }
   }
 }

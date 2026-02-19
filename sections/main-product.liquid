@@ -212,8 +212,12 @@
               {%- when 'collapsible_tab' -%}
                 {%- liquid
                   assign show_collapsible = true
-                  if block.settings.use_product_metafield and product.metafields.custom[block.settings.metafield_key] == blank
-                    assign show_collapsible = false
+                  assign metafield_value = blank
+                  if block.settings.use_product_metafield
+                    assign metafield_value = product.metafields.custom[block.settings.metafield_key]
+                    if metafield_value == blank and block.settings.content == blank and block.settings.page == blank
+                      assign show_collapsible = false
+                    endif
                   endif
                 -%}
                 {%- if show_collapsible -%}
@@ -231,8 +235,8 @@
                       <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
                         {%- if block.settings.use_product_description -%}
                           {{ product.description }}
-                        {%- elsif block.settings.use_product_metafield -%}
-                          {{ product.metafields.custom[block.settings.metafield_key] | metafield_tag }}
+                        {%- elsif block.settings.use_product_metafield and metafield_value != blank -%}
+                          {{ metafield_value | metafield_tag }}
                         {%- else -%}
                           {{ block.settings.content }}
                           {{ block.settings.page.content }}

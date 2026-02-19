@@ -13,9 +13,16 @@
 
     const freeShippingUnlocked = {{ 'custom.cart.free_shipping_unlocked' | t | json }};
     const freeShippingRemaining = {{ 'custom.cart.free_shipping_remaining_html' | t: amount: '__AMOUNT__' | json }};
+    const shopLocale = {{ request.locale.iso_code | json }};
+    const shopCurrency = {{ shop.currency | json }};
+    const isRTL = document.documentElement.dir === 'rtl';
 
     function formatMoney(cents) {
-      return {{ cart.currency.symbol | json }} + ' ' + (cents / 100).toFixed(2);
+      try {
+        return new Intl.NumberFormat(shopLocale, { style: 'currency', currency: shopCurrency }).format(cents / 100);
+      } catch(e) {
+        return shopCurrency + ' ' + (cents / 100).toFixed(2);
+      }
     }
 
     function fetchAndUpdateBar() {
@@ -41,7 +48,8 @@
             msg.style.color = 'var(--color-foreground)';
           }
 
-          progress.style.background = 'linear-gradient(to right, #3A6B35 ' + pct + '%, #e0e0e0 ' + pct + '%)';
+          var gradDir = isRTL ? 'to left' : 'to right';
+          progress.style.background = 'linear-gradient(' + gradDir + ', #3A6B35 ' + pct + '%, #e0e0e0 ' + pct + '%)';
         })
         .catch(function() {});
     }
