@@ -64,7 +64,7 @@
         "column_ifCf69": {
           "type": "column",
           "settings": {
-            "title": "5% Discount",
+            "title": "<strong>5% Discount</strong>",
             "text": "<h4>Get a 5% discount on all products ordered from this website!</h4>",
             "link_label": "Shop Now",
             "link": "shopify://collections/all-products"
@@ -73,7 +73,7 @@
         "column_Lkt9jD": {
           "type": "column",
           "settings": {
-            "title": "10% Discount",
+            "title": "<strong>10% Discount</strong>",
             "text": "<h4>Register and Log in for free to get a 10% discount on all products!</h4>",
             "link_label": "Register for Free!",
             "link": "https://account.gptrade.shop/"
@@ -82,7 +82,7 @@
         "column_FmEagc": {
           "type": "column",
           "settings": {
-            "title": "30% Discount",
+            "title": "<strong>30% Discount</strong>",
             "text": "<h4>Register and Log in for free to get a 30% discount on Bundled and Combo products!</h4>",
             "link_label": "Register for Free!",
             "link": "https://account.gptrade.shop/"
