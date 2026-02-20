@@ -135,6 +135,60 @@
         "padding_bottom": 0
       }
     },
+    "multicolumn_DhGh8d": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_ifCf69": {
+          "type": "column",
+          "settings": {
+            "title": "5% Discount",
+            "text": "<p><strong>Get a 5% discount on all products ordered from this website!</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Lkt9jD": {
+          "type": "column",
+          "settings": {
+            "title": "10% Discount",
+            "text": "<p><strong>Register and Log in for free to get a 10% discount on all products!</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_FmEagc": {
+          "type": "column",
+          "settings": {
+            "title": "30% Discount",
+            "text": "<p><strong>Register and Log in for free to get a 30% discount on Bundled and Combo products!</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_ifCf69",
+        "column_Lkt9jD",
+        "column_FmEagc"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Our Exclusive Offers!",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-5",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "marketplace_buttons": {
       "type": "marketplace-buttons",
       "settings": {
@@ -289,6 +343,7 @@
   "order": [
     "image_banner",
     "trust_bar",
+    "multicolumn_DhGh8d",
     "voyage_slider",
     "marketplace_buttons",
     "how_it_works",
