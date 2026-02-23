@@ -56,6 +56,8 @@
             "heading": "Product Description",
             "icon": "check_mark",
             "use_product_description": true,
+            "use_product_metafield": false,
+            "metafield_key": "",
             "content": "",
             "page": ""
           }
@@ -78,6 +80,8 @@
             "heading": "Shipping & Returns",
             "icon": "truck",
             "use_product_description": false,
+            "use_product_metafield": false,
+            "metafield_key": "",
             "content": "<p>Free shipping on orders over AED 99. Standard delivery within 5 business days across the UAE. 30-day satisfaction guarantee on all products.</p>",
             "page": ""
           }
@@ -118,6 +122,55 @@
         "padding_bottom": 12
       }
     },
+    "1771836663ebd1b3ba": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_cards_carousel_8TxYXA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": false,
+            "reviews_selection": "custom_products",
+            "products": [
+              "premium-desert-energy-npk-fertilizer-12-12-17"
+            ],
+            "star_rating": "all",
+            "show_review_media": false,
+            "display_order": "most_recent",
+            "no_image_fallback": "review_text_only",
+            "max_reviews": 20,
+            "review_length": "medium",
+            "text_size": "medium",
+            "image_ratio": "1",
+            "reviews_shown": 4,
+            "show_reviewer_name": true,
+            "show_product_name": true,
+            "hide_arrows_mobile": true,
+            "arrows_position": "sides",
+            "max_width": 1100,
+            "corner_styling": "soft",
+            "header_text_color": "#000000",
+            "text_color": "#000000",
+            "card_color": "#F9F9F9",
+            "stars_color": "",
+            "arrows_color": "#000000",
+            "transition_speed": 5,
+            "header_text": "Customers are saying",
+            "show_average_rating": true
+          }
+        },
+        "judge_me_reviews_verified_badge_KcQjHL": {
+          "type": "shopify://apps/judge-me-reviews/blocks/verified_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_cards_carousel_8TxYXA",
+        "judge_me_reviews_verified_badge_KcQjHL"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -139,6 +192,7 @@
   },
   "order": [
     "main",
+    "1771836663ebd1b3ba",
     "related-products"
   ]
 }
