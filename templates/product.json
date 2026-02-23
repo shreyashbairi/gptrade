@@ -157,15 +157,10 @@
             "header_text": "Customers are saying",
             "show_average_rating": true
           }
-        },
-        "judge_me_reviews_verified_badge_KcQjHL": {
-          "type": "shopify://apps/judge-me-reviews/blocks/verified_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         }
       },
       "block_order": [
-        "judge_me_reviews_cards_carousel_8TxYXA",
-        "judge_me_reviews_verified_badge_KcQjHL"
+        "judge_me_reviews_cards_carousel_8TxYXA"
       ],
       "settings": {
         "include_margins": true
