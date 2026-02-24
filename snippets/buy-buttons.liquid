@@ -110,7 +110,7 @@
           {%- endif -%}
           {%- if product.metafields.custom.amazon_link != blank -%}
             <a
-              href="{{ product.metafields.custom.amazon_link }}"
+              href="{{ product.metafields.custom.amazon_link.value.url }}"
               target="_blank"
               rel="noopener noreferrer"
               class="product-form__submit button button--full-width button--secondary"
