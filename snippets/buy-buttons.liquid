@@ -108,15 +108,19 @@
               <span>{{ 'custom.product.buy_bundle' | t }}</span>
             </a>
           {%- endif -%}
-          {%- if product.metafields.custom.amazon_link != blank -%}
+          {%- if product.metafields.custom.amazon_link.value != blank -%}
             <a
-              href="{{ product.metafields.custom.amazon_link.value.url }}"
+              href="{{ product.metafields.custom.amazon_link.value }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="product-form__submit button button--full-width button--secondary"
-              style="text-decoration: none;"
+              onclick="window.open(this.href, '_blank'); return false;"
+              class="button button--full-width button--secondary"
+              style="text-decoration: none; cursor: pointer; position: relative; z-index: 10;"
             >
-              <span style="display: inline-flex; align-items: center; gap: 0.5rem;">{{ 'custom.product.buy_on_amazon' | t }} <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);"></span>
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem; pointer-events: none;">
+                {{ 'custom.product.buy_on_amazon' | t }} 
+                <img src="{{ 'Amazon_logo.svg.png' | asset_url }}" alt="Amazon" style="height: 1.6rem; width: auto; transform: translateY(3px) translateX(2px);">
+              </span>
             </a>
           {%- endif -%}
           {%- if show_dynamic_checkout -%}
