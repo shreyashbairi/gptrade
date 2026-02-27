@@ -110,10 +110,9 @@
           {%- endif -%}
           {%- if product.metafields.custom.amazon_link.value != blank -%}
             <a
-              href="{{ product.metafields.custom.amazon_link.value }}"
+              href="{{ product.metafields.custom.amazon_link.value.url }}"
               target="_blank"
               rel="noopener noreferrer"
-              onclick="window.open(this.href, '_blank'); return false;"
               class="button button--full-width button--secondary"
               style="text-decoration: none; cursor: pointer; position: relative; z-index: 10;"
             >
