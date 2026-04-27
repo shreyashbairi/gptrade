@@ -38,7 +38,7 @@
         "announcement-bar-3": {
           "type": "announcement",
           "settings": {
-            "text": "👤 Register & Get 5% Off Every Order — Members Save More!",
+            "text": "👤 Register & Get upto 20% Off Every Order — Members Save More!",
             "link": "/account/register"
           }
         }
