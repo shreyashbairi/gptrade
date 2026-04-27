@@ -82,8 +82,8 @@
         "column_FmEagc": {
           "type": "column",
           "settings": {
-            "title": "<strong>30% Discount</strong>",
-            "text": "<h4>Register and Log in for free to get a 30% discount on Bundled and Combo products!</h4>",
+            "title": "<strong>20% Discount</strong>",
+            "text": "<h4>Register and Log in for free to get a 20% discount on Bundled and Combo products!</h4>",
             "link_label": "Register for Free!",
             "link": "https://account.gptrade.shop/"
           }
